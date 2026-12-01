@@ -44,26 +44,22 @@
   .skip{position:absolute;left:-999px}
   .skip:focus{left:var(--pad);top:8px;background:var(--paper);padding:8px;z-index:20}
 
-  /* project rail, sits in the header */
-  .rail{display:flex;align-self:center;margin:-8px auto -8px clamp(16px,3vw,40px);border:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
-  .rail.on{opacity:1;visibility:visible}
   .top .name{white-space:nowrap}
-  .rail button{height:36px;min-width:40px;display:flex;align-items:center;justify-content:center;gap:10px;border-left:1px solid var(--line);font-size:var(--t-small)}
-  .rail button:first-child{border-left:0}
-  .rail svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.25;flex:0 0 auto}
-  .rail button:hover svg,.rail button:focus-visible svg{stroke:var(--accent)}
-  .rail button:focus-visible{outline-offset:-4px}
-  .rail button[disabled]{color:var(--line);cursor:default}
-  .rail button[disabled]:hover svg{stroke:currentColor}
-  .rail.solo #railPrev,.rail.solo #railNext{display:none}
-  .rail.solo button{border-left:0}
-  .rail .nx{padding:0 14px;max-width:300px}
-  .rail .nx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rail .nx i{font-style:normal;color:var(--mute);margin-right:8px}
-  @media (max-width:1040px){.rail .nx span{display:none}.rail .nx{padding:0}}
-  @media (max-width:760px){.rail{margin:-4px 0 -4px auto}.rail .nx span{display:block;max-width:calc(100vw - 284px)}.rail .nx{padding:0 12px}}
-  @media (max-width:380px){.rail .nx span{display:none}.rail .nx{padding:0}}
-  @media (prefers-reduced-motion:reduce){.rail{transition:none}}
+  /* previous / next, set in the page next to the project name */
+  .step{grid-column:1/-1;min-width:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;font-size:var(--t-small);border-top:1px solid var(--line);padding-top:calc(var(--u)*1.5)}
+  .step.first{border-top:0;padding-top:0;margin-top:calc(var(--u)*-1)}
+  .step div{display:flex;flex-wrap:wrap;gap:4px clamp(16px,3vw,32px)}
+  .step button{display:inline-flex;align-items:center;gap:8px;min-height:32px;white-space:nowrap;max-width:100%}
+  .step button i{font-style:normal;color:var(--mute)}
+  .step button b{font-weight:400;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .step svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.25;flex:0 0 auto;transition:transform .15s ease-out}
+  .step button:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.2em;text-decoration-color:var(--accent)}
+  .step button:hover svg{stroke:var(--accent)}
+  .step [data-step="next"]:hover svg{transform:translateY(2px)}
+  .step [data-step="prev"]:hover svg,.step [data-step="top"]:hover svg{transform:translateY(-2px)}
+  .step button[hidden]{display:none}
+  @media (max-width:700px){.step.first [data-step="prev"]{display:none}}
+  @media (prefers-reduced-motion:reduce){.step svg{transition:none}.step button:hover svg{transform:none}}
 
   /* header */
   .top{position:sticky;top:0;z-index:10;background:var(--paper);display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:calc(var(--u)*2.5) var(--pad);border-bottom:1px solid var(--line)}
@@ -169,11 +165,6 @@
 
 <header class="top">
   <a class="name" href="#top" id="top">Eyal Burstein</a>
-  <div class="rail" id="rail" role="navigation" aria-label="Move between projects">
-    <button type="button" id="railPrev" aria-label="Previous project" disabled=""><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg></button>
-    <button type="button" id="railTop" aria-label="Back to top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg></button>
-    <button type="button" id="railNext" class="nx"><span><i>Next</i><b id="railName" style="font-weight:400">Untitled Sphere 01</b></span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button>
-  </div>
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="#exhibitions">Exhibitions</a>
@@ -201,249 +192,311 @@
          <span class="meta"><b>2025–2026, in progress</b>Installation</span>
        </button></h2>
        <div class="body" id="b-sphere">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Untitled Sphere 01"><figure><img src="images/sphere-1.jpg" width="1024" height="768" loading="lazy" alt="Untitled Sphere 01, visualisation"><figcaption>Visualisation</figcaption></figure><figure><img src="images/sphere-2.jpg" width="1024" height="768" loading="lazy" alt="Untitled Sphere 01, visualisation"><figcaption>Visualisation</figcaption></figure><figure><img src="images/sphere-3.jpg" width="1024" height="768" loading="lazy" alt="Untitled Sphere 01, visualisation"><figcaption>Visualisation</figcaption></figure></div>
          <div><p>An eight-metre mirrored sphere, inflated and anchored offshore, reflecting sea, sky and shoreline as the light and weather change.</p><p>First proposed in 2025 for Nazaré, Portugal, 450 metres off the beach, for the Day of the Fisherman on 1 May 2025. Since 2026 it is planned for Limassol, Cyprus.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Mirrored PVC, air, anchors</dd></div><div><dt>Size</dt><dd>8 m diameter</dd></div><div><dt>2025</dt><dd>Proposed for Nazaré, Portugal, March to April 2025</dd></div><div><dt>2026</dt><dd>Planned for Limassol, Cyprus</dd></div><div><dt>Status</dt><dd>Proposal, in progress</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-tilemint" data-kind="systems"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-tilemint">
          <span class="title">Tile Mint</span>
          <span class="meta"><b>2026, in progress</b>Generative tiles</span>
        </button></h2>
        <div class="body" id="b-tilemint">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Tile Mint"><figure><img src="images/tilemint-1.jpg" width="1340" height="779" loading="lazy" alt="Tile Mint, wood rings, room preview"><figcaption>Wood Rings, room preview</figcaption></figure><figure><img src="images/tilemint-2.jpg" width="1340" height="779" loading="lazy" alt="Tile Mint, terrazzo, room preview"><figcaption>Terrazzo, room preview</figcaption></figure><figure><img src="images/tilemint-3.jpg" width="1340" height="779" loading="lazy" alt="Tile Mint, forged ember hues, room preview"><figcaption>Forged Ember Hues, room preview</figcaption></figure><figure><img src="images/tilemint-4.jpg" width="1340" height="779" loading="lazy" alt="Tile Mint, room preview"><figcaption>Room preview</figcaption></figure></div>
          <div><p>Design once, print forever. Generative tile patterns that you customise, preview in a room, own permanently and order as real ceramic tiles.</p><p>Each tile’s parameters are written to the Ethereum blockchain, so the design can be drawn again from the record alone. Generators so far include Wood Rings and Terrazzo, and an AI designer turns any photo into a tile pattern.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>On-chain generative design, ceramic tiles</dd></div><div><dt>Status</dt><dd>In progress</dd></div><div><dt>Site</dt><dd><a href="https://tilemint.com" target="_blank" rel="noopener">tilemint.com</a></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-ilmb" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-ilmb">
          <span class="title">I Love My Body</span>
          <span class="meta"><b>2023–2026, in progress</b>Performance, film</span>
        </button></h2>
        <div class="body" id="b-ilmb">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of I Love My Body"><figure><img src="images/ilmb-1.jpg" width="1280" height="853" loading="lazy" alt="I Love My Body"></figure><figure><img src="images/ilmb-2.jpg" width="1600" height="1200" loading="lazy" alt="I Love My Body"></figure><figure><img src="images/ilmb-3.jpg" width="1600" height="1200" loading="lazy" alt="I Love My Body"></figure><figure><img src="images/ilmb-4.jpg" width="1200" height="1600" loading="lazy" alt="I Love My Body, window installation, zurich, 2026"><figcaption>Window installation, Zurich, 2026</figcaption></figure><figure><img src="images/ilmb-5.jpg" width="1200" height="1600" loading="lazy" alt="I Love My Body, window installation, zurich, 2026"><figcaption>Window installation, Zurich, 2026</figcaption></figure><figure><img src="images/ilmb-6.jpg" width="1200" height="1600" loading="lazy" alt="I Love My Body, window installation, zurich, 2026"><figcaption>Window installation, Zurich, 2026</figcaption></figure></div>
          <div><p>An exhibition about discomfort. Each visitor is filmed alone, arms out, holding a weight in each hand until they can’t.</p><p>Shown twice in Zurich so far: at Material over the winter of 2023 to 2024, and as a window installation in 2026.</p><p>The two showings are the start of a larger project: a tour through remote communities in Switzerland. People at each stop step in front of the camera, and their portraits join one continuous film that grows as it travels.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Filmed performance, installation</dd></div><div><dt>Status</dt><dd>In progress</dd></div><div><dt>First showing</dt><dd>Material, Zurich, 25 December 2023 to 9 January 2024</dd></div><div><dt>Second showing</dt><dd>Window installation, Zurich, August 2026</dd></div><div><dt>Next</dt><dd>Tour of remote communities in Switzerland, in planning</dd></div><div><dt>Site</dt><dd><a href="https://ilovemybody.work" target="_blank" rel="noopener">ilovemybody.work</a></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-flyers" data-kind="graphics"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-flyers">
          <span class="title">Flyers for Material</span>
          <span class="meta"><b>2024</b>Graphic design</span>
        </button></h2>
        <div class="body" id="b-flyers">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Flyers for Material"><figure><img src="images/flyers-1.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, emotionen als kapital, april 2024"><figcaption>Emotionen als Kapital, April 2024</figcaption></figure><figure><img src="images/flyers-2.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, mia diener, front"><figcaption>Mia Diener, front</figcaption></figure><figure><img src="images/flyers-3.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, mia diener, back"><figcaption>Mia Diener, back</figcaption></figure><figure><img src="images/flyers-4.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, vittorio santoro, front"><figcaption>Vittorio Santoro, front</figcaption></figure><figure><img src="images/flyers-5.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, vittorio santoro, back"><figcaption>Vittorio Santoro, back</figcaption></figure></div>
          <div><p>Three flyers for a book reading and two exhibitions at Material, Raum für Buchkultur in Zurich, commissioned by the curator Oliver Rico.</p><p>Emotionen als Kapital, Oliver Rico’s reading from his book. Mia Diener. Vittorio Santoro, Isomorphic Diffusion.</p></div>
          <dl class="facts"><div><dt>Client</dt><dd>Oliver Rico</dd></div><div><dt>Format</dt><dd>A5, English and German</dd></div><div><dt>Venue</dt><dd>Material, Klingenstrasse 23, Zurich</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-nftdix" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-nftdix">
          <span class="title">NFT DIX</span>
          <span class="meta"><b>2021</b>Cardboard cut-outs, NFTs</span>
        </button></h2>
        <div class="body" id="b-nftdix">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of NFT DIX"><figure><img src="images/nftdix-1.jpg" width="720" height="720" loading="lazy" alt="NFT DIX, cardboard key"><figcaption>Cardboard key</figcaption></figure><figure><img src="images/nftdix-2.jpg" width="720" height="720" loading="lazy" alt="NFT DIX, nft, still"><figcaption>NFT, still</figcaption></figure></div>
          <div><p>Six cardboard cut-outs of the people who take up most of our media attention. Each one is the key to an animated NFT.</p><p>An NFC label on the cardboard sends a phone to its token. Made for Peter Marigold’s Unboxing Show, where visitors cut and assembled the designs themselves.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Cardboard, NFC label, NFT</dd></div><div><dt>Show</dt><dd><a href="https://petermarigold.com/the-unboxing-show/" target="_blank" rel="noopener">The Unboxing Show</a></dd></div><div><dt>Shown</dt><dd><ul><li>Coal Drops Yard, London Design Festival, 2021</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-rtp" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-rtp">
          <span class="title">Right to Print</span>
          <span class="meta"><b>2019–21</b>3D-printed chairs, NFT</span>
        </button></h2>
        <div class="body" id="b-rtp">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Right to Print"><figure><img src="images/rtp-3.jpg" width="908" height="680" loading="lazy" alt="Right to Print, 3d print, miniature"><figcaption>3D print, miniature</figcaption></figure><figure><img src="images/rtp-4.jpg" width="907" height="680" loading="lazy" alt="Right to Print, 3d print, miniature"><figcaption>3D print, miniature</figcaption></figure><figure><img src="images/digitalchairs-2.jpg" width="1600" height="1200" loading="lazy" alt="Right to Print, chaise long, model"><figcaption>Chaise Long, model</figcaption></figure><figure><img src="images/rtp-1.jpg" width="739" height="723" loading="lazy" alt="Right to Print, yves kubrick chair, render"><figcaption>Yves Kubrick Chair, render</figcaption></figure><figure><img src="images/digitalchairs-1.jpg" width="1402" height="693" loading="lazy" alt="Right to Print, yves klein, render"><figcaption>Yves Klein, render</figcaption></figure><figure><img src="images/rtp-2.jpg" width="739" height="723" loading="lazy" alt="Right to Print, yves kubrick chair, render"><figcaption>Yves Kubrick Chair, render</figcaption></figure><figure><img src="images/rtp-5.jpg" width="908" height="680" loading="lazy" alt="Right to Print, 3d print, miniature"><figcaption>3D print, miniature</figcaption></figure><figure><img src="images/rtp-6.jpg" width="905" height="680" loading="lazy" alt="Right to Print, 3d print, miniature"><figcaption>3D print, miniature</figcaption></figure></div>
          <div><p>The chair was never meant for constant use. It was a symbol of dignity or state, a sculpture for others to see.</p><p>A series of digital chairs: Chaise Long, Ghost Chair, Yves Klein. Right to Print sells an object as an NFT that carries the right to print it: buy the token, 3D print the chair at full size.</p><p>The first Right to Print NFT was the Yves Kubrick Chair, inspired by 2001: A Space Odyssey and finished in Yves Klein Blue, shown in a virtual exhibition of life-sized objects in 2021.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>3D print, NFT</dd></div><div><dt>Also known as</dt><dd>Digital Chairs</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-cozy" data-kind="research"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-cozy">
          <span class="title">Seeking Cozy</span>
          <span class="meta"><b>2019–</b>Research, objects</span>
        </button></h2>
        <div class="body" id="b-cozy">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Seeking Cozy"><figure><img src="images/cozy-1.jpg" width="1363" height="578" loading="lazy" alt="Seeking Cozy, climbing shelves, render"><figcaption>Climbing Shelves, render</figcaption></figure><figure><img src="images/cozy-2.jpg" width="1363" height="578" loading="lazy" alt="Seeking Cozy, pendant lamp, render"><figcaption>Pendant Lamp, render</figcaption></figure><figure><img src="images/cozy-3.jpg" width="1086" height="578" loading="lazy" alt="Seeking Cozy, water chamber, render"><figcaption>Water Chamber, render</figcaption></figure></div>
          <div><p>Comfort has made us physically weak and mentally lazy. Seeking Cozy puts small daily obstacles back into the home.</p><p>A pendant lamp strong enough to swing from. Shelves you have to climb to reach. A water chamber you fill by crank.</p></div>
          <dl class="facts"><div><dt>Objects</dt><dd>Pendant Lamp, Climbing Shelves, Water Chamber</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-hauschka" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-hauschka">
          <span class="title">Dr. Hauschka</span>
          <span class="meta"><b>2019</b>Installation</span>
        </button></h2>
        <div class="body" id="b-hauschka">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Dr. Hauschka"><figure><img src="images/hauschka-2.jpg" width="1600" height="1200" loading="lazy" alt="Dr. Hauschka"></figure><figure><img src="images/hauschka-3.jpg" width="1067" height="1600" loading="lazy" alt="Dr. Hauschka"></figure></div>
          <div><p>WALA, a light installation commissioned by Dr. Hauschka, shown at Nomad in Venice.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>Dr. Hauschka / WALA</dd></div><div><dt>Shown</dt><dd><ul><li>Nomad, Palazzo Van Axel, Venice, 2019</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-concretebench" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-concretebench">
          <span class="title">Concrete Bench</span>
          <span class="meta"><b>2019</b>Bench</span>
        </button></h2>
        <div class="body" id="b-concretebench">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Concrete Bench"><figure><img src="images/concretebench-1.jpg" width="1438" height="693" loading="lazy" alt="Concrete Bench, render"><figcaption>Render</figcaption></figure><figure><img src="images/concretebench-2.jpg" width="1254" height="550" loading="lazy" alt="Concrete Bench, render"><figcaption>Render</figcaption></figure></div>
          <div><p>A cantilever bench that starts and ends with one of his basic chair shapes.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Concrete</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-toddler" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-toddler">
          <span class="title">Toddler Bike</span>
          <span class="meta"><b>2014</b>MK I, MK II</span>
        </button></h2>
        <div class="body" id="b-toddler">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Toddler Bike"><figure><img src="images/toddler-1.jpg" width="1600" height="734" loading="lazy" alt="Toddler Bike, render"><figcaption>Render</figcaption></figure><figure><img src="images/toddler-2.jpg" width="1438" height="742" loading="lazy" alt="Toddler Bike, render"><figcaption>Render</figcaption></figure></div>
          <div><p>A toddler bike made from a single piece of aluminium.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Aluminium</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-homemaker" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-homemaker">
          <span class="title">Homemaker RCA06</span>
          <span class="meta"><b>2014</b>Tableware</span>
        </button></h2>
        <div class="body" id="b-homemaker">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Homemaker RCA06"><figure><img src="images/homemaker-1.jpg" width="1600" height="1071" loading="lazy" alt="Homemaker RCA06"></figure><figure><img src="images/homemaker-3.jpg" width="1600" height="1071" loading="lazy" alt="Homemaker RCA06"></figure><figure><img src="images/homemaker-2.jpg" width="1162" height="778" loading="lazy" alt="Homemaker RCA06"></figure></div>
          <div><p>A new reading of Homemaker, the 1957 tableware pattern by Enid Seeney, made with 1882 Ltd.</p><p>The furniture in the pattern is replaced by pieces from his Royal College of Art contemporaries: Peter Marigold, Max Lamb, Joe Malia, Glithero, Oscar Narud, Raw Edges and Study O Portable, and one of his own. Six pieces: dinner plate, side plate, bowl, cup, teapot and jug.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>1882 Ltd</dd></div><div><dt>Medium</dt><dd>Ceramic</dd></div><div><dt>Shown</dt><dd><ul><li>Vivienne Westwood, Milan, 2014</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.pinkblog.it/2014/04/08/fuorisalone-2014-vivienne-westwood-ospita-homemaker-series-by-eyal-burstein-per-1882-ltd" target="_blank" rel="noopener">Pinkblog</a>, 2014</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-greed" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-greed">
          <span class="title">Greed Table</span>
          <span class="meta"><b>2013</b>Installation</span>
        </button></h2>
        <div class="body" id="b-greed">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Greed Table"><figure><img src="images/greed-1.jpg" width="1438" height="651" loading="lazy" alt="Greed Table, render"><figcaption>Render</figcaption></figure></div>
          <div><p>A previously banned installation, commissioned by Bloomberg and designed to test the greed of the people who work there.</p><p>A solid 3D-printed water carafe and four cups on a small leather coffee table that displays the current price of gold.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>Bloomberg</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-lightcatcher" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-lightcatcher">
          <span class="title">Light Catcher</span>
          <span class="meta"><b>2013</b>Timepiece</span>
        </button></h2>
        <div class="body" id="b-lightcatcher">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Light Catcher"><figure><img src="images/lightcatcher-2.jpg" width="1600" height="1066" loading="lazy" alt="Light Catcher"></figure><figure><img src="images/lightcatcher-1.jpg" width="1067" height="1600" loading="lazy" alt="Light Catcher"></figure><figure><img src="images/lightcatcher-3.jpg" width="1600" height="1067" loading="lazy" alt="Light Catcher"></figure></div>
          <div><p>A passive timepiece that comes to life when sunlight touches it; the light moving through the piece shows time passing.</p><p>First shown at Wallpaper* Handmade in Milan. A descendant of the Tax Bench.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>Wallpaper*</dd></div><div><dt>Available</dt><dd><a href="https://www.pamono.eu/light-catcher-table-piece-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>Wallpaper* Handmade, Milan, 2013</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-stems" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-stems">
          <span class="title">Stems</span>
          <span class="meta"><b>2013</b>Seating from office waste</span>
        </button></h2>
        <div class="body" id="b-stems">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Stems"><figure><img src="images/stems-1.jpg" width="1021" height="680" loading="lazy" alt="Stems"></figure><figure><img src="images/stems-2.jpg" width="1021" height="680" loading="lazy" alt="Stems"></figure><figure><img src="images/stems-3.jpg" width="1020" height="680" loading="lazy" alt="Stems"></figure></div>
          <div><p>Bloomberg’s Waste Not Want It commission asked for new work made from the company’s own waste.</p><p>Stems is a seating area built from what he found in its waste facilities: the stems of discarded screen monitors, picked out in acid green.</p></div>
          <dl class="facts"><div><dt>Commission</dt><dd>Bloomberg</dd></div><div><dt>Curator</dt><dd>Sigrid Kirk</dd></div><div><dt>Shown</dt><dd><ul><li>Bloomberg, London, 2013</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-holidays" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-holidays">
          <span class="title">Home for the Holidays</span>
          <span class="meta">Table, crockery</span>
        </button></h2>
        <div class="body" id="b-holidays">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Home for the Holidays"><figure><img src="images/holidays-1.jpg" width="681" height="680" loading="lazy" alt="Home for the Holidays"></figure><figure><img src="images/holidays-2.jpg" width="1016" height="680" loading="lazy" alt="Home for the Holidays"></figure><figure><img src="images/holidays-3.jpg" width="680" height="680" loading="lazy" alt="Home for the Holidays"></figure></div>
          <div><p>Made for fun after an emotionally charged family dinner.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Table, crockery</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-flatpack" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-flatpack">
          <span class="title">Flat-pack Lamp</span>
          <span class="meta"><b>2013</b>Lamp</span>
        </button></h2>
        <div class="body" id="b-flatpack">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Flat-pack Lamp"><figure><img src="images/flatpack-1.jpg" width="1600" height="1071" loading="lazy" alt="Flat-pack Lamp"></figure><figure><img src="images/flatpack-2.jpg" width="576" height="578" loading="lazy" alt="Flat-pack Lamp, render"><figcaption>Render</figcaption></figure></div>
          <div><p>A small LED bedside lamp: a copper base and an acrylic ‘bulb’. It dims with the angle of the bulb.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Copper, acrylic, LED</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-hypoxy" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-hypoxy">
          <span class="title">Hypoxy</span>
          <span class="meta"><b>2013</b>Sideboard</span>
        </button></h2>
        <div class="body" id="b-hypoxy">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Hypoxy"><figure><img src="images/epoxy-1.jpg" width="1024" height="577" loading="lazy" alt="Hypoxy, render"><figcaption>Render</figcaption></figure><figure><img src="images/epoxy-2.jpg" width="1363" height="578" loading="lazy" alt="Hypoxy, render"><figcaption>Render</figcaption></figure></div>
          <div><p>A glass sideboard on wooden legs. The lamp and the vase are permanently attached to the glass.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Glass, wood</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-security" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-security">
          <span class="title">Security Table</span>
          <span class="meta"><b>2012</b>Concrete, glass, rebar</span>
        </button></h2>
        <div class="body" id="b-security">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Security Table"><figure><img src="images/pearllam-3.jpg" width="1438" height="742" loading="lazy" alt="Security Table, security table, render"><figcaption>Security Table, render</figcaption></figure><figure><img src="images/pearllam-1.jpg" width="1402" height="693" loading="lazy" alt="Security Table, bridge table, render"><figcaption>Bridge Table, render</figcaption></figure><figure><img src="images/pearllam-2.jpg" width="1142" height="735" loading="lazy" alt="Security Table, form work, render"><figcaption>Form Work, render</figcaption></figure></div>
          <div><p>Invited by Pearl Lam to tour artisan workshops in China, what stayed with him was the unfinished concrete, leaking rust into the countryside.</p><p>Three pieces in concrete, glass and rebar: Bridge Table, Form Work, and Security Table, topped with the glass shards once cast onto walls to stop people climbing over.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>Pearl Lam</dd></div><div><dt>Objects</dt><dd>Bridge Table, Form Work, Security Table</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-taxbench" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-taxbench">
          <span class="title">Tax Bench</span>
          <span class="meta"><b>2012</b>Furniture</span>
        </button></h2>
        <div class="body" id="b-taxbench">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Tax Bench"><figure><img src="images/taxbench-2.jpg" width="1080" height="718" loading="lazy" alt="Tax Bench, swarovski crystal palace, design miami/basel"><figcaption>Swarovski Crystal Palace, Design Miami/Basel</figcaption></figure><figure><img src="images/taxbench-1.jpg" width="1080" height="735" loading="lazy" alt="Tax Bench"></figure><figure><img src="images/taxbench-3.jpg" width="1080" height="718" loading="lazy" alt="Tax Bench"></figure><figure><img src="images/taxbench-4.jpg" width="1080" height="720" loading="lazy" alt="Tax Bench, design museum, london"><figcaption>Design Museum, London</figcaption></figure></div>
          <div><p>Furniture in concrete and crystal, made for the tenth year of Swarovski Crystal Palace: part handmade art, part machine-made design.</p><p>A 2.5-metre black bench and three concrete chairs, with the whole booth designed around them.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>Swarovski Crystal Palace</dd></div><div><dt>Medium</dt><dd>Concrete, crystal, wood, Perspex</dd></div><div><dt>Photography</dt><dd>James Harris</dd></div><div><dt>Shown</dt><dd><ul><li>Design Museum, London, 2012</li><li>Design Miami/Basel, 2012</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.hauteresidence.com/a-decade-of-decadence-eyal-bursteins-beta-celebrates-10-years-of-swarovski-project/" target="_blank" rel="noopener">Haute Residence</a>, 2012</li><li><a href="https://luxatic.com/furniture-inspired-from-swarovski-crystals-by-eyal-burstein" target="_blank" rel="noopener">Luxatic</a>, 2012</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-bubble" data-kind="systems"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-bubble">
          <span class="title">Bubble Screen</span>
          <span class="meta"><b>2006, 2012</b>Interactive screen</span>
        </button></h2>
        <div class="body" id="b-bubble">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Bubble Screen"><figure><img src="images/bubble-1.jpg" width="1600" height="1200" loading="lazy" alt="Bubble Screen, prototype"><figcaption>Prototype</figcaption></figure><figure><img src="images/bubble-2.jpg" width="1600" height="1200" loading="lazy" alt="Bubble Screen, prototype"><figcaption>Prototype</figcaption></figure><figure><img src="images/bubble-3.jpg" width="1600" height="1200" loading="lazy" alt="Bubble Screen, prototype"><figcaption>Prototype</figcaption></figure></div>
          <div><p>An interactive screen that uses air bubbles in liquid as pixels. Commissioned by Shell.</p><p>Made with Daniel Kupfer. This version stands over two metres tall and weighed 250 kg when filled.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>Shell</dd></div><div><dt>Size</dt><dd>2 m high, 750 kg</dd></div><div><dt>Medium</dt><dd>Perspex, viscous liquid, electronics</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-scaffolding" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-scaffolding">
          <span class="title">Scaffolding Brut</span>
          <span class="meta"><b>2011</b>Porcelain</span>
        </button></h2>
        <div class="body" id="b-scaffolding">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Scaffolding Brut"><figure><img src="images/scaffolding-1.jpg" width="1600" height="869" loading="lazy" alt="Scaffolding Brut"></figure><figure><img src="images/scaffolding-2.jpg" width="1600" height="1067" loading="lazy" alt="Scaffolding Brut"></figure><figure><img src="images/scaffolding-3.jpg" width="1600" height="1071" loading="lazy" alt="Scaffolding Brut"></figure><figure><img src="images/scaffolding-4.jpg" width="1016" height="680" loading="lazy" alt="Scaffolding Brut, scaffolding lamp"><figcaption>Scaffolding Lamp</figcaption></figure></div>
          <div><p>Scaffolding has existed since antiquity and covers our cities almost permanently. Could it become a beautiful part of our lives?</p><p>Scaffolding joints cast in glazed porcelain, for people who live behind it, and a scaffolding light for the people who walk under it.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Porcelain</dd></div><div><dt>Available</dt><dd>Scaffolding Lamp at <a href="https://www.pamono.com/scaffolding-lamp-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>Cheongju International Craft Biennale, Korea, 2011</li><li>Victoria and Albert Museum, London, 2011</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.dezeen.com/tag/beta-tank/" target="_blank" rel="noopener">Dezeen</a>, 2011</li><li><a href="https://www.protein.xyz/scaffolding-brut/" target="_blank" rel="noopener">Protein</a>, 2011</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-bside" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-bside">
          <span class="title">B-side Table</span>
          <span class="meta"><b>2011</b>Taxing Art series</span>
        </button></h2>
        <div class="body" id="b-bside">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of B-side Table"><figure><img src="images/bside-1.jpg" width="1105" height="739" loading="lazy" alt="B-side Table"></figure><figure><img src="images/bside-2.jpg" width="1105" height="739" loading="lazy" alt="B-side Table"></figure><figure><img src="images/bside-3.jpg" width="1105" height="739" loading="lazy" alt="B-side Table"></figure></div>
          <div><p>The last object in the Taxing Art series, commissioned by Dilmos in Milan.</p><p>Half industrial, half carved by hand. One side copies the IKEA Lack side table. The other is made as hard as possible to produce by hand. The two fuse into one object that is difficult to classify.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>Dilmos, Milan</dd></div><div><dt>Available</dt><dd><a href="https://www.pamono.com/b-side-side-table-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>Dilmos Gallery, Design Miami/Basel, 2011</li><li>Dilmos Gallery, Milan, 2011</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://yatzer.com/node/1870" target="_blank" rel="noopener">Yatzer</a></li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-taxingart" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-taxingart">
          <span class="title">Taxing Art</span>
          <span class="meta"><b>2010–12</b>Objects, book</span>
        </button></h2>
        <div class="body" id="b-taxingart">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Taxing Art"><figure><img src="images/taxingart-1.jpg" width="1600" height="1168" loading="lazy" alt="Taxing Art, chanimals"><figcaption>Chanimals</figcaption></figure><figure><img src="images/taxingart-2.jpg" width="1600" height="1071" loading="lazy" alt="Taxing Art, t228/89"><figcaption>T228/89</figcaption></figure><figure><img src="images/taxingart-3.jpg" width="956" height="640" loading="lazy" alt="Taxing Art, t228/89, detail"><figcaption>T228/89, detail</figcaption></figure><figure><img src="images/taxingart-4.jpg" width="1600" height="1071" loading="lazy" alt="Taxing Art, chanimals, playground"><figcaption>Chanimals, playground</figcaption></figure></div>
          <div><p>Tax law treats art and design differently. In Germany, art is sold at 7% VAT and design at 19%. Taxing Art is a set of objects built to sit on that line.</p><p>They travelled unclassified, so customs officers had to rule on the spot whether each was art or design. Box of Loose Hammers, Chanimals, and T228/89, a table of 119 rotating pyramids that is furniture one way up and sculpture the other.</p><p>The border crossings became a book.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>Design Miami/Basel, W Hotels</dd></div><div><dt>Objects</dt><dd>Box of Loose Hammers, Chanimals, T228/89</dd></div><div><dt>Book</dt><dd>Taxing Art: When Objects Travel, Gestalten, 2011</dd></div><div><dt>Available</dt><dd>Chanimals at <a href="https://www.pamono.com/chanimals-sculptures-by-studio-eyal-burstein-set-of-3" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>Gestalten Space, Berlin, 2011</li><li>W Hotel, Tribeca Film Festival, Doha, 2010</li><li>W Hotel, Istanbul Design Week, 2010</li><li>W Hotel, Barcelona, 2010</li><li>Design Miami/Basel, 2010</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://asaculturesection.org/2023/07/31/taxing-and-the-boundaries-of-art-nathalie-heinich/" target="_blank" rel="noopener">ASA Culture Section</a>, 2023</li><li><a href="https://www.metalocus.es/en/news/taxing-art-when-objects-travel" target="_blank" rel="noopener">Metalocus</a>, 2011</li><li><a href="https://forward.com/schmooze/138628/customs-officials-as-curators/" target="_blank" rel="noopener">The Forward / Haaretz</a>, 2011</li><li><a href="https://www.domusweb.it/en/design/2010/07/10/taxing-art-creativity-in-the-internet-era.html" target="_blank" rel="noopener">Domus</a>, 2010</li><li><a href="https://www.trendhunter.com/trends/beta-tank-t228-89" target="_blank" rel="noopener">Trend Hunter</a>, 2010</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-galila" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-galila">
          <span class="title">Galila Chair</span>
          <span class="meta"><b>2010</b>Taxing Art series</span>
        </button></h2>
        <div class="body" id="b-galila">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Galila Chair"><figure><img src="images/galila-1.jpg" width="591" height="739" loading="lazy" alt="Galila Chair, pyramids down"><figcaption>Pyramids down</figcaption></figure><figure><img src="images/galila-2.jpg" width="591" height="739" loading="lazy" alt="Galila Chair, pyramids up"><figcaption>Pyramids up</figcaption></figure></div>
          <div><p>A chair with turning panels. With the pyramids up it has no function, and is art at 7% VAT. With the pyramids down it is a chair, at 19%.</p></div>
          <dl class="facts"><div><dt>Also known as</dt><dd>Pyramid Chair, Galila Gelb</dd></div><div><dt>Available</dt><dd><a href="https://www.pamono.com/pyramid-chair-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>Latvian National Museum of Art, Riga, 11 April to 12 May 2019</li><li>Boghossian Foundation, Brussels, 2014</li><li>DMY Design Gallery, Berlin, 2010</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.dezeen.com/?p=105715" target="_blank" rel="noopener">Dezeen</a>, 2010</li><li><a href="https://detnk.com/node/8916.html" target="_blank" rel="noopener">Detnk</a>, 2010</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-perception" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-perception">
          <span class="title">Perception Project</span>
          <span class="meta"><b>2010</b>Environment</span>
        </button></h2>
        <div class="body" id="b-perception">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Perception Project"><figure><img src="images/perception-1.jpg" width="1080" height="718" loading="lazy" alt="Perception Project"></figure><figure><img src="images/perception-2.jpg" width="1080" height="718" loading="lazy" alt="Perception Project"></figure><figure><img src="images/perception-3.jpg" width="939" height="723" loading="lazy" alt="Perception Project"></figure></div>
          <div><p>An immersive environment for Fendi in Milan, built from illusion patterns. More than 300 square metres, hung with four kilometres of printed tarpaulin.</p></div>
          <dl class="facts"><div><dt>With</dt><dd>Fendi</dd></div><div><dt>Medium</dt><dd>Fabric, tarpaulin, helium, concrete</dd></div><div><dt>Photography</dt><dd>James Harris</dd></div><div><dt>Shown</dt><dd><ul><li>Spazio Fendi, Design Miami, Milan, 2010</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-mindchair" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-mindchair">
          <span class="title">Mind Chair</span>
          <span class="meta"><b>2008</b>Sensory substitution</span>
        </button></h2>
        <div class="body" id="b-mindchair">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Mind Chair"><figure><img src="images/sensory-1.jpg" width="1600" height="1209" loading="lazy" alt="Mind Chair, model, with peter marigold"><figcaption>Model, with Peter Marigold</figcaption></figure><figure><img src="images/sensory-4.jpg" width="1600" height="1070" loading="lazy" alt="Mind Chair, working chair"><figcaption>Working chair</figcaption></figure></div>
          <div><p>A chair that sends moving images to the sitter through their back. A camera drives a grid of 400 solenoids in the backrest, reviving the sensory substitution work of Paul Bach-y-Rita.</p><p>The first model was made with Peter Marigold. The working chair was used in a street experiment: can people see with their backs?</p></div>
          <dl class="facts"><div><dt>Studio</dt><dd>Beta Tank</dd></div><div><dt>With</dt><dd>Peter Marigold</dd></div><div><dt>Shown</dt><dd><ul><li>Work Gallery, London, 2011</li><li>Wellcome Trust, London, 2010</li><li>MoMA, New York, 24 February to 12 May 2008</li><li>DMY Design Gallery, Berlin, 2010</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.trendhunter.com/trends/mind-chair-ii" target="_blank" rel="noopener">Trend Hunter</a>, 2008</li><li><a href="https://www.trendhunter.com/trends/mind-chair-thought-changing-chair" target="_blank" rel="noopener">Trend Hunter</a>, 2008</li><li><a href="https://coolhunting.com/design/mind-chair-by-b/" target="_blank" rel="noopener">Cool Hunting</a>, 2008</li><li><a href="https://gizmodo.com/mind-chair-now-in-wood-working-model-5016683" target="_blank" rel="noopener">Gizmodo</a>, 2008</li><li><a href="https://www.dezeen.com/?p=13863" target="_blank" rel="noopener">Dezeen</a>, 2008</li><li><a href="https://www.dezeen.com/?p=9283" target="_blank" rel="noopener">Dezeen</a>, 2008</li><li><a href="https://makezine.com/article/home/furniture/chair-transmits-images-vi" target="_blank" rel="noopener">Make</a></li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-eyecandy" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-eyecandy">
          <span class="title">Eye Candy</span>
          <span class="meta"><b>2008</b>Sensory substitution</span>
        </button></h2>
        <div class="body" id="b-eyecandy">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Eye Candy"><figure><img src="images/sensory-2.jpg" width="1600" height="1200" loading="lazy" alt="Eye Candy"></figure><figure><img src="images/sensory-3.jpg" width="760" height="502" loading="lazy" alt="Eye Candy"></figure></div>
          <div><p>A lollipop fitted with electrodes that would send images to the brain through the tongue.</p><p>It was sold in flavours by a spoof company, Eye Candy Can, to test whether demand could pull a technology into production. Orders came in.</p></div>
          <dl class="facts"><div><dt>Studio</dt><dd>Beta Tank</dd></div><div><dt>Collection</dt><dd>MoMA, New York</dd></div><div><dt>Shown</dt><dd><ul><li>MoMA, New York, 10 September 2022 to 16 July 2023</li><li>Ars Electronica, Linz, 2010</li><li>Jeffrey Deitch, New York, 2008</li><li>MoMA, New York, 24 February to 12 May 2008</li></ul></dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-prison" data-kind="research"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-prison">
          <span class="title">Beta Prison</span>
          <span class="meta"><b>2008–</b>Research</span>
        </button></h2>
        <div class="body" id="b-prison">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Beta Prison"><figure><img src="images/prison-1.jpg" width="767" height="432" loading="lazy" alt="Beta Prison, render"><figcaption>Render</figcaption></figure><figure><img src="images/prison-2.jpg" width="640" height="480" loading="lazy" alt="Beta Prison, render"><figcaption>Render</figcaption></figure></div>
          <div><p>Prisons are an ancient and inefficient way of dealing with crime. Beta Prison is a moving building that responds to each prisoner’s progress, designed for rehabilitation.</p></div>
          <dl class="facts"><div><dt>Status</dt><dd>Ongoing research</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-usb" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-usb">
          <span class="title">USB Stone</span>
          <span class="meta">Beta Tank</span>
        </button></h2>
        <div class="body" id="b-usb">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          
          <div></div>
          <dl class="facts"><div><dt>Studio</dt><dd>Beta Tank</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-progress" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-progress">
          <span class="title">Progress Bar</span>
          <span class="meta"><b>2006</b>Light</span>
        </button></h2>
        <div class="body" id="b-progress">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Progress Bar"><figure><img src="images/progress-1.jpg" width="739" height="723" loading="lazy" alt="Progress Bar"></figure><figure><img src="images/progress-2.jpg" width="739" height="723" loading="lazy" alt="Progress Bar"></figure></div>
          <div><p>A light for the larger, long-term goals. It can be set to count down ten years, and sits there as a gentle reminder of time passing.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Light</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li><li class="work" id="work-holddoor" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-holddoor">
          <span class="title">Hold the Door</span>
          <span class="meta"><b>2001</b>Photo essay</span>
        </button></h2>
        <div class="body" id="b-holddoor">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button></div>
          <div class="gal" tabindex="0" role="group" aria-label="Images of Hold the Door"><figure><img src="images/holddoor-1.jpg" width="529" height="399" loading="lazy" alt="Hold the Door"></figure><figure><img src="images/holddoor-2.jpg" width="439" height="580" loading="lazy" alt="Hold the Door"></figure><figure><img src="images/holddoor-3.jpg" width="447" height="593" loading="lazy" alt="Hold the Door"></figure><figure><img src="images/holddoor-4.jpg" width="356" height="465" loading="lazy" alt="Hold the Door"></figure></div>
          <div><p>In the London winter of 2001 he and a partner in crime strapped wheels onto a fire door and walked it around the city.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Photo essay, nine photographs</dd></div></dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li></ul>
   </section>
 
@@ -758,9 +811,11 @@
          <span class="meta">${w.year ? `<b>${w.year}</b>` : ""}${w.label}</span>
        </button></h2>
        <div class="body" id="b-${w.id}">
+         <div class="step first"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"/></svg></button><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"/></svg><i>Previous</i><b></b></button></div>
          ${gal}
          <div>${w.text.map(t => `<p>${t}</p>`).join("")}</div>
          <dl class="facts">${facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>
+         <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"/></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"/></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"/></svg><i>Top</i></button></div></div>
        </div>`;
     li.querySelector(".head").addEventListener("click", () => {
       if (li.classList.contains("open")) { li.classList.remove("open"); li.querySelector(".head").setAttribute("aria-expanded","false"); }
@@ -779,17 +834,15 @@
 
   document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) openWork(b.dataset.go, true); });
 
-  /* project rail: previous, top, next */
-  const rail = document.getElementById("rail"), rPrev = document.getElementById("railPrev"), rNext = document.getElementById("railNext"), rName = document.getElementById("railName");
+  /* previous / next / top inside each open project */
   const shown = () => [...list.querySelectorAll(".work")].filter(l => !l.hidden);
-  const here = () => { const v = shown(), o = list.querySelector(".work.open"); if (o && !o.hidden) return v.indexOf(o); const h = document.querySelector(".top").offsetHeight; let i = -1; v.forEach((l, k) => { if (l.getBoundingClientRect().top <= h + 4) i = k; }); return i; };
-  const railSync = () => { const v = shown(), i = here(), n = v[i + 1]; rPrev.disabled = i <= 0; rNext.disabled = !n; rName.textContent = n ? n.querySelector(".title").textContent : "End"; rail.classList.toggle("on", scrollY > 240 || !!list.querySelector(".work.open")); rail.classList.toggle("solo", document.getElementById("work").getBoundingClientRect().bottom < innerHeight * 0.5); };
-  rPrev.addEventListener("click", () => { const v = shown(), i = here(); if (i > 0) { openWork(v[i - 1].id.slice(5), true); railSync(); } });
-  rNext.addEventListener("click", () => { const v = shown(), n = v[here() + 1]; if (n) { openWork(n.id.slice(5), true); railSync(); } });
-  document.getElementById("railTop").addEventListener("click", () => window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}));
-  let railTick = 0; addEventListener("scroll", () => { if (!railTick) railTick = requestAnimationFrame(() => { railTick = 0; railSync(); }); }, {passive:true});
-  document.addEventListener("click", () => setTimeout(railSync, 0));
-  railSync();
+  const stepSync = () => { const v = shown(); list.querySelectorAll(".work.open").forEach(li => { const i = v.indexOf(li), n = v[i + 1], pv = v[i - 1];
+    li.querySelectorAll('[data-step="next"]').forEach(b => { b.hidden = !n; if (n) b.querySelector("b").textContent = n.querySelector(".title").textContent; });
+    li.querySelectorAll('[data-step="prev"]').forEach(b => { b.hidden = !pv; if (pv) b.querySelector("b").textContent = pv.querySelector(".title").textContent; }); }); };
+  list.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (!b) return; const li = b.closest(".work"), v = shown(), i = v.indexOf(li);
+    if (b.dataset.step === "top") { window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); return; }
+    const t = v[i + (b.dataset.step === "next" ? 1 : -1)]; if (t) openWork(t.id.slice(5), true); });
+  document.addEventListener("click", () => setTimeout(stepSync, 0));
   const setTopH = () => document.documentElement.style.setProperty("--top-h", (document.querySelector(".top").offsetHeight - 1) + "px");
   setTopH(); addEventListener("resize", setTopH);
 
