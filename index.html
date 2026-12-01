@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en" style="--top-h: 65px;"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eyal Burstein, artist and designer</title>
@@ -96,8 +96,7 @@
   .facts ul{list-style:none}
   .facts li + li{margin-top:4px}
 
-  section[id],#contact{scroll-margin-top:72px}
-  @media (max-width:760px){section[id],#contact{scroll-margin-top:96px}}
+  section[id],#contact{scroll-margin-top:var(--top-h,66px)}
   /* exhibitions, press */
   .sheet{padding:calc(var(--u)*14) var(--pad) 0}
   .sheet h2{font-size:var(--t-title);font-weight:300;line-height:1.02;letter-spacing:-0.035em;margin-bottom:calc(var(--u)*4)}
@@ -722,7 +721,9 @@
     if (li.hidden) document.querySelector('.filter button[data-kind="all"]').click();
     list.querySelectorAll(".work.open").forEach(o => { if (o !== li) { o.classList.remove("open"); o.querySelector(".head").setAttribute("aria-expanded","false"); } });
     li.classList.add("open"); li.querySelector(".head").setAttribute("aria-expanded","true");
-    if (scroll) { const y = li.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight; window.scrollTo({top:y, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); li.querySelector(".head").focus({preventScroll:true}); }
+    const y = li.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight;
+    window.scrollTo({top:y, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+    if (scroll) li.querySelector(".head").focus({preventScroll:true});
   }
 
   list.innerHTML = "";
@@ -762,6 +763,8 @@
     `<li><span class="y">${b[0]}</span><span>${b[1]}</span><span class="v">${b[2]}</span><span class="w">${wlink(b[3])}</span></li>`).join("");
 
   document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) openWork(b.dataset.go, true); });
+  const setTopH = () => document.documentElement.style.setProperty("--top-h", (document.querySelector(".top").offsetHeight - 1) + "px");
+  setTopH(); addEventListener("resize", setTopH);
 
   document.querySelectorAll(".filter button").forEach(b => {
     b.addEventListener("click", () => {
