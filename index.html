@@ -54,7 +54,7 @@
   /* filter */
   .bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 32px;padding:calc(var(--u)*5) var(--pad) calc(var(--u)*3)}
   .bar p{color:var(--mute);font-size:var(--t-small);max-width:44ch}
-  .filter{display:flex;gap:clamp(14px,2.4vw,28px);font-size:var(--t-small)}
+  .filter{display:flex;flex-wrap:wrap;gap:8px clamp(14px,2.4vw,28px);font-size:var(--t-small)}
   .filter button{display:inline-grid;padding:12px 0;margin:-12px 0;color:var(--mute)}
   .filter button > span, .filter button::after{grid-area:1/1}
   .filter button::after{content:attr(data-label);font-weight:500;visibility:hidden}
@@ -168,6 +168,7 @@
         <button type="button" data-kind="objects" data-label="Objects" aria-pressed="false"><span>Objects</span></button>
         <button type="button" data-kind="systems" data-label="Systems" aria-pressed="false"><span>Systems</span></button>
         <button type="button" data-kind="research" data-label="Research" aria-pressed="false"><span>Research</span></button>
+        <button type="button" data-kind="graphics" data-label="Graphics" aria-pressed="false"><span>Graphics</span></button>
       </div>
     </div>
     <ul class="works" id="works"><li class="work" id="work-sphere" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-sphere">
@@ -194,6 +195,14 @@
          <div class="gal" tabindex="0" role="group" aria-label="Images of I Love My Body"><figure><img src="images/ilmb-1.jpg" width="1280" height="853" loading="lazy" alt="I Love My Body"></figure><figure><img src="images/ilmb-2.jpg" width="1600" height="1200" loading="lazy" alt="I Love My Body"></figure><figure><img src="images/ilmb-3.jpg" width="1600" height="1200" loading="lazy" alt="I Love My Body"></figure><figure><img src="images/ilmb-4.jpg" width="1200" height="1600" loading="lazy" alt="I Love My Body, window installation, zurich, 2026"><figcaption>Window installation, Zurich, 2026</figcaption></figure><figure><img src="images/ilmb-5.jpg" width="1200" height="1600" loading="lazy" alt="I Love My Body, window installation, zurich, 2026"><figcaption>Window installation, Zurich, 2026</figcaption></figure><figure><img src="images/ilmb-6.jpg" width="1200" height="1600" loading="lazy" alt="I Love My Body, window installation, zurich, 2026"><figcaption>Window installation, Zurich, 2026</figcaption></figure></div>
          <div><p>A touring exhibition about discomfort. Each visitor is filmed alone, arms out, holding a weight in each hand until they can’t.</p><p>The portraits join one continuous film that grows at every stop. It began in Zurich and travels on to remote places across Switzerland.</p></div>
          <dl class="facts"><div><dt>Medium</dt><dd>Filmed performance, installation</dd></div><div><dt>Status</dt><dd>In progress</dd></div><div><dt>Dates</dt><dd>Material, Zurich: 25 December 2023 to 9 January 2024. Window installation, Zurich: August 2026.</dd></div><div><dt>Site</dt><dd><a href="https://ilovemybody.work" target="_blank" rel="noopener">ilovemybody.work</a></dd></div><div><dt>Shown</dt><dd><ul><li>Zurich, 2026</li><li>Material, Zurich, 2023</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-flyers" data-kind="graphics"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-flyers">
+         <span class="title">Flyers for Material</span>
+         <span class="meta"><b>2024</b>Graphic design</span>
+       </button></h2>
+       <div class="body" id="b-flyers">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Flyers for Material"><figure><img src="images/flyers-1.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, emotionen als kapital, april 2024"><figcaption>Emotionen als Kapital, April 2024</figcaption></figure><figure><img src="images/flyers-2.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, mia diener, front"><figcaption>Mia Diener, front</figcaption></figure><figure><img src="images/flyers-3.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, mia diener, back"><figcaption>Mia Diener, back</figcaption></figure><figure><img src="images/flyers-4.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, vittorio santoro, front"><figcaption>Vittorio Santoro, front</figcaption></figure><figure><img src="images/flyers-5.jpg" width="987" height="1400" loading="lazy" alt="Flyers for Material, vittorio santoro, back"><figcaption>Vittorio Santoro, back</figcaption></figure></div>
+         <div><p>Three flyers for a book reading and two exhibitions at Material, Raum für Buchkultur in Zurich, commissioned by the curator Oliver Rico.</p><p>Emotionen als Kapital, Oliver Rico’s reading from his book. Mia Diener. Vittorio Santoro, Isomorphic Diffusion.</p></div>
+         <dl class="facts"><div><dt>Client</dt><dd>Oliver Rico</dd></div><div><dt>Format</dt><dd>A5, English and German</dd></div><div><dt>Venue</dt><dd>Material, Klingenstrasse 23, Zurich</dd></div></dl>
        </div></li><li class="work" id="work-nftdix" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-nftdix">
          <span class="title">NFT DIX</span>
          <span class="meta"><b>2021</b>Cardboard cut-outs, NFTs</span>
@@ -498,6 +507,11 @@
       text:["In the London winter of 2001 he and a partner in crime strapped wheels onto a fire door and walked it around the city."],
       facts:[["Medium","Photo essay, nine photographs"]],
       img:[["holddoor-1",529,399],["holddoor-2",439,580],["holddoor-3",447,593],["holddoor-4",356,465]] },
+    { id:"flyers", title:"Flyers for Material", year:"2024", kind:"graphics", label:"Graphic design",
+      text:["Three flyers for a book reading and two exhibitions at Material, Raum für Buchkultur in Zurich, commissioned by the curator Oliver Rico.",
+            "Emotionen als Kapital, Oliver Rico’s reading from his book. Mia Diener. Vittorio Santoro, Isomorphic Diffusion."],
+      facts:[["Client","Oliver Rico"],["Format","A5, English and German"],["Venue","Material, Klingenstrasse 23, Zurich"]],
+      img:[["flyers-1",987,1400,"Emotionen als Kapital, April 2024"],["flyers-2",987,1400,"Mia Diener, front"],["flyers-3",987,1400,"Mia Diener, back"],["flyers-4",987,1400,"Vittorio Santoro, front"],["flyers-5",987,1400,"Vittorio Santoro, back"]] },
     { id:"sphere", title:"Untitled Sphere 01", year:"In progress", kind:"art", label:"Installation",
       text:["An eight-metre mirrored sphere, inflated and anchored offshore, reflecting sea, sky and shoreline as the light and weather change.",
             "First proposed for Nazaré, Portugal, 450 metres off the beach. Now planned for Limassol."],
@@ -696,7 +710,7 @@
     ["2008","crEATe: Eating, Design and Future Food","Gestalten, Berlin",""]
   ];
 
-  const ORDER = ["sphere", "tilemint", "ilmb", "nftdix", "rtp", "digitalchairs", "cozy", "hauschka", "concretebench", "toddler", "homemaker", "greed", "lightcatcher", "stems", "holidays", "flatpack", "hypoxy", "security", "taxbench", "bubble", "scaffolding", "bside", "taxingart", "galila", "perception", "mindchair", "eyecandy", "prison", "usb", "progress", "holddoor"];
+  const ORDER = ["sphere", "tilemint", "ilmb", "flyers", "nftdix", "rtp", "digitalchairs", "cozy", "hauschka", "concretebench", "toddler", "homemaker", "greed", "lightcatcher", "stems", "holidays", "flatpack", "hypoxy", "security", "taxbench", "bubble", "scaffolding", "bside", "taxingart", "galila", "perception", "mindchair", "eyecandy", "prison", "usb", "progress", "holddoor"];
   WORKS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
   const list = document.getElementById("works");
