@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyal Burstein, artist and designer</title>
+<meta name="description" content="Eyal Burstein, artist and designer, founder of Beta Tank. Objects, systems and performances from 2007 to now: Taxing Art, Mind Chair, Eye Candy, Scaffolding Brut, I Love My Body.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5f6f4'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e2330f'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://eyalburstein.com/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eyal Burstein">
+<meta property="og:title" content="Eyal Burstein, artist and designer">
+<meta property="og:description" content="Objects, systems and performances, 2007 to now. Taxing Art, Mind Chair, Eye Candy, Scaffolding Brut, I Love My Body and more.">
+<meta property="og:url" content="https://eyalburstein.com/">
+<meta property="og:image" content="https://eyalburstein.com/images/taxingart-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Eyal Burstein", "url": "https://eyalburstein.com/", "jobTitle": "Artist and designer", "sameAs": ["https://instagram.com/eyal_burstein"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Royal College of Art"}, "worksFor": {"@type": "Organization", "name": "Studio Eyal Burstein"}, "knowsAbout": ["Conceptual design", "Art", "Taxing Art", "Beta Tank"]}</script>
+<style>
+  @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  :root{
+    color-scheme: light;
+    --paper:#f5f6f4;
+    --ink:#191a18;
+    --mute:#6a6c68;
+    --line:#d6d8d3;
+    --accent:#e2330f;
+    --font:"Hanken Grotesk","Helvetica Neue",Helvetica,sans-serif;
+    --u:8px;
+    --pad:clamp(16px,4vw,48px);
+    --t-small:0.875rem;
+    --t-body:1.0625rem;
+    --t-title:clamp(2.1rem,1rem + 5.6vw,6rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);font-weight:400;font-size:var(--t-body);line-height:1.45;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.2em}
+  a:hover{text-decoration-color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:var(--pad);top:8px;background:var(--paper);padding:8px;z-index:20}
+
+  /* header */
+  .top{position:sticky;top:0;z-index:10;background:var(--paper);display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:calc(var(--u)*2.5) var(--pad);border-bottom:1px solid var(--line)}
+  .top .name{text-decoration:none;font-weight:500}
+  .top nav{display:flex;gap:clamp(16px,3vw,32px)}
+  .top nav a{text-decoration:none;padding:12px 0;margin:-12px 0}
+  .top nav a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+
+  /* filter */
+  .bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 32px;padding:calc(var(--u)*5) var(--pad) calc(var(--u)*3)}
+  .bar p{color:var(--mute);font-size:var(--t-small);max-width:44ch}
+  .filter{display:flex;gap:clamp(14px,2.4vw,28px);font-size:var(--t-small)}
+  .filter button{display:inline-grid;padding:12px 0;margin:-12px 0;color:var(--mute)}
+  .filter button > span, .filter button::after{grid-area:1/1}
+  .filter button::after{content:attr(data-label);font-weight:500;visibility:hidden}
+  .filter button[aria-pressed="true"]{color:var(--ink)}
+  .filter button[aria-pressed="true"] > span{font-weight:500;box-shadow:0 2px 0 var(--accent)}
+  .filter button:hover{color:var(--ink)}
+
+  /* index */
+  .works{list-style:none;border-top:1px solid var(--line)}
+  .work{border-bottom:1px solid var(--line)}
+  .work[hidden]{display:none}
+  .work h2{font:inherit}
+  .head{width:100%;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:24px;padding:calc(var(--u)*1.5) var(--pad) calc(var(--u)*2)}
+  .title{font-size:var(--t-title);font-weight:300;line-height:1.02;letter-spacing:-0.035em;text-wrap:balance;transition:opacity .14s ease-out}
+  .meta{font-size:var(--t-small);color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;transition:opacity .14s ease-out}
+  .meta b{font-weight:400;color:var(--ink);display:block}
+  @media (hover:hover){
+    .works:has(.head:hover) .head:not(:hover) .title,
+    .works:has(.head:hover) .head:not(:hover) .meta{opacity:.22}
+  }
+  .work.open .title::after{content:"";display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--accent);margin-left:.14em;vertical-align:baseline}
+  /*b*/.body{display:none;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(24px,6vw,96px);padding:calc(var(--u)*1) var(--pad) calc(var(--u)*7)}
+  .work.open .body{display:grid}
+  .body p{max-width:54ch}
+  .body p + p{margin-top:.8em}
+  .facts{font-size:var(--t-small);align-self:start}
+  .facts div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+  .facts div:last-child{border-bottom:1px solid var(--line)}
+  .facts dt{color:var(--mute)}
+
+
+  /* gallery */
+  .gal{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 12px;scrollbar-width:thin}
+  .gal figure{flex:0 0 auto;scroll-snap-align:start;scroll-margin-left:var(--pad)}
+  .gal img{display:block;height:clamp(220px,46vh,460px);width:auto;max-width:86vw;object-fit:cover;background:#e9ebe7}
+  .gal figcaption{font-size:var(--t-small);color:var(--mute);margin-top:6px}
+  .linkbtn{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.2em;padding:0}
+  .linkbtn:hover{text-decoration-color:var(--accent)}
+  .facts ul{list-style:none}
+  .facts li + li{margin-top:4px}
+
+  section[id],#contact{scroll-margin-top:72px}
+  @media (max-width:760px){section[id],#contact{scroll-margin-top:96px}}
+  /* exhibitions, press */
+  .sheet{padding:calc(var(--u)*14) var(--pad) 0}
+  .sheet h2{font-size:var(--t-title);font-weight:300;line-height:1.02;letter-spacing:-0.035em;margin-bottom:calc(var(--u)*4)}
+  .sheet h3{font-size:var(--t-small);font-weight:400;color:var(--mute);margin:calc(var(--u)*6) 0 calc(var(--u)*1.5)}
+  .rows{list-style:none;border-top:1px solid var(--line)}
+  .rows li{display:grid;grid-template-columns:5.5em minmax(0,5fr) minmax(0,5fr) minmax(0,3fr);gap:6px 24px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .rows .y{color:var(--mute);font-variant-numeric:tabular-nums}
+  .rows .v,.rows .w{color:var(--mute);font-size:var(--t-small)}
+  .rows .w{text-align:right}
+  .rows .w button{color:var(--ink)}
+  @media (max-width:760px){
+    .top{flex-wrap:wrap;row-gap:4px}
+    .top nav{gap:16px}
+    .rows li{grid-template-columns:4.2em 1fr}
+    .rows .v,.rows .w{grid-column:2;text-align:left}
+    .sheet{padding-top:72px}
+    .gal img{height:clamp(200px,34vh,320px)}
+  }
+
+  .legal{padding-top:0;padding-bottom:calc(var(--u)*8)}
+  .legal p{max-width:62ch;font-size:var(--t-small);color:var(--mute);margin-bottom:.7em}
+  .legal p a{color:var(--ink)}
+  /* about */
+  .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(24px,6vw,96px);padding:calc(var(--u)*14) var(--pad) calc(var(--u)*12)}
+  .about h2{font-size:var(--t-small);font-weight:400;color:var(--mute);margin-bottom:16px}
+  .about .lede{font-size:clamp(1.35rem,1rem + 1.5vw,2.1rem);font-weight:300;line-height:1.22;letter-spacing:-0.015em;max-width:30ch;text-wrap:pretty}
+  .about .more{margin-top:1.4em;max-width:54ch}
+  .about .more + .more{margin-top:.8em}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:calc(var(--u)*3) var(--pad);border-top:1px solid var(--line);font-size:var(--t-small);color:var(--mute)}
+
+  @media (max-width:760px){
+    .head{grid-template-columns:1fr;gap:6px;padding-top:14px;padding-bottom:16px}
+    .meta{text-align:left}
+    .meta b{display:inline}
+    .meta b::after{content:"  "}
+    .body,.about{grid-template-columns:1fr}
+    .about{padding-top:72px;padding-bottom:64px}
+    .bar{padding-top:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .title,.meta{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="top">
+  <a class="name" href="#top" id="top">Eyal Burstein</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#exhibitions">Exhibitions</a>
+    <a href="#press">Press</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section id="work" aria-label="Work">
+    <div class="bar">
+      <p>Objects, systems and performances, 2007 to now. Select a title to open it.</p>
+      <div class="filter" role="group" aria-label="Show">
+        <button type="button" data-kind="all" data-label="All" aria-pressed="true"><span>All</span></button>
+        <button type="button" data-kind="art" data-label="Art" aria-pressed="false"><span>Art</span></button>
+        <button type="button" data-kind="objects" data-label="Objects" aria-pressed="false"><span>Objects</span></button>
+        <button type="button" data-kind="systems" data-label="Systems" aria-pressed="false"><span>Systems</span></button>
+        <button type="button" data-kind="research" data-label="Research" aria-pressed="false"><span>Research</span></button>
+      </div>
+    </div>
+    <ul class="works" id="works"><li class="work" id="work-sphere" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-sphere">
+         <span class="title">Untitled Sphere 01</span>
+         <span class="meta"><b>In progress</b>Installation</span>
+       </button></h2>
+       <div class="body" id="b-sphere">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Untitled Sphere 01"><figure><img src="images/sphere-1.jpg" width="1024" height="768" loading="lazy" alt="Untitled Sphere 01, visualisation"><figcaption>Visualisation</figcaption></figure><figure><img src="images/sphere-2.jpg" width="1024" height="768" loading="lazy" alt="Untitled Sphere 01, visualisation"><figcaption>Visualisation</figcaption></figure><figure><img src="images/sphere-3.jpg" width="1024" height="768" loading="lazy" alt="Untitled Sphere 01, visualisation"><figcaption>Visualisation</figcaption></figure></div>
+         <div><p>An eight-metre mirrored sphere, inflated and anchored offshore, reflecting sea, sky and shoreline as the light and weather change.</p><p>First proposed for Nazaré, Portugal, 450 metres off the beach. Now planned for Limassol.</p></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>Mirrored PVC, air, anchors</dd></div><div><dt>Size</dt><dd>8 m diameter</dd></div><div><dt>Status</dt><dd>Proposal</dd></div></dl>
+       </div></li><li class="work" id="work-rtp" data-kind="systems"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-rtp">
+         <span class="title">Right to Print</span>
+         <span class="meta"><b>In progress</b>Generative tiles</span>
+       </button></h2>
+       <div class="body" id="b-rtp">
+         
+         <div><p>Generative tile designs written to the Ethereum blockchain. Each tile’s parameters are stored on-chain, so the design can be drawn again from the record alone.</p><p>Two generators so far: Wood Rings and Terrazzo.</p></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>On-chain generative design</dd></div><div><dt>Status</dt><dd>Test network</dd></div></dl>
+       </div></li><li class="work" id="work-secondbrain" data-kind="systems"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-secondbrain">
+         <span class="title">SecondBrain</span>
+         <span class="meta">iOS app</span>
+       </button></h2>
+       <div class="body" id="b-secondbrain">
+         
+         <div></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>iOS app</dd></div></dl>
+       </div></li><li class="work" id="work-ilmb" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-ilmb">
+         <span class="title">I Love My Body</span>
+         <span class="meta"><b>2023–</b>Performance, film</span>
+       </button></h2>
+       <div class="body" id="b-ilmb">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of I Love My Body"><figure><img src="images/ilmb-1.jpg" width="1280" height="853" loading="lazy" alt="I Love My Body"></figure><figure><img src="images/ilmb-2.jpg" width="1600" height="1200" loading="lazy" alt="I Love My Body"></figure><figure><img src="images/ilmb-3.jpg" width="1600" height="1200" loading="lazy" alt="I Love My Body"></figure></div>
+         <div><p>A touring exhibition about discomfort. Each visitor is filmed alone, arms out, holding a weight in each hand until they can’t.</p><p>The portraits join one continuous film that grows at every stop. It began in Zurich and travels on to remote places across Switzerland.</p></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>Filmed performance, installation</dd></div><div><dt>Site</dt><dd><a href="https://ilovemybody.work" target="_blank" rel="noopener">ilovemybody.work</a></dd></div><div><dt>Shown</dt><dd><ul><li>Material, Zurich, 2023</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-digitalchairs" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-digitalchairs">
+         <span class="title">Digital Chairs</span>
+         <span class="meta"><b>2019–21</b>3D-printed chairs</span>
+       </button></h2>
+       <div class="body" id="b-digitalchairs">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Digital Chairs"><figure><img src="images/digitalchairs-1.jpg" width="1402" height="693" loading="lazy" alt="Digital Chairs, yves klein, render"><figcaption>Yves Klein, render</figcaption></figure><figure><img src="images/digitalchairs-2.jpg" width="1600" height="1200" loading="lazy" alt="Digital Chairs, chaise long, model"><figcaption>Chaise Long, model</figcaption></figure></div>
+         <div><p>The chair was never meant for constant use. It was a symbol of dignity or state, a sculpture for others to see.</p><p>A series of 3D-printed chairs: Chaise Long, Ghost Chair, Yves Klein.</p></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>3D print</dd></div></dl>
+       </div></li><li class="work" id="work-cozy" data-kind="research"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-cozy">
+         <span class="title">Seeking Cozy</span>
+         <span class="meta"><b>2019–</b>Research, objects</span>
+       </button></h2>
+       <div class="body" id="b-cozy">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Seeking Cozy"><figure><img src="images/cozy-1.jpg" width="1363" height="578" loading="lazy" alt="Seeking Cozy, climbing shelves, render"><figcaption>Climbing Shelves, render</figcaption></figure><figure><img src="images/cozy-2.jpg" width="1363" height="578" loading="lazy" alt="Seeking Cozy, pendant lamp, render"><figcaption>Pendant Lamp, render</figcaption></figure><figure><img src="images/cozy-3.jpg" width="1086" height="578" loading="lazy" alt="Seeking Cozy, water chamber, render"><figcaption>Water Chamber, render</figcaption></figure></div>
+         <div><p>Comfort has made us physically weak and mentally lazy. Seeking Cozy puts small daily obstacles back into the home.</p><p>A pendant lamp strong enough to swing from. Shelves you have to climb to reach. A water chamber you fill by crank.</p></div>
+         <dl class="facts"><div><dt>Objects</dt><dd>Pendant Lamp, Climbing Shelves, Water Chamber</dd></div></dl>
+       </div></li><li class="work" id="work-hauschka" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-hauschka">
+         <span class="title">Dr. Hauschka</span>
+         <span class="meta"><b>2019</b>Installation</span>
+       </button></h2>
+       <div class="body" id="b-hauschka">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Dr. Hauschka"><figure><img src="images/hauschka-2.jpg" width="1600" height="1200" loading="lazy" alt="Dr. Hauschka"></figure><figure><img src="images/hauschka-3.jpg" width="1067" height="1600" loading="lazy" alt="Dr. Hauschka"></figure></div>
+         <div><p>An installation commissioned by Dr. Hauschka, shown at Nomad in Venice.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>Dr. Hauschka / WALA</dd></div><div><dt>Shown</dt><dd><ul><li>Nomad, Palazzo Van Axel, Venice, 2019</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-concretebench" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-concretebench">
+         <span class="title">Concrete Bench</span>
+         <span class="meta"><b>2019</b>Bench</span>
+       </button></h2>
+       <div class="body" id="b-concretebench">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Concrete Bench"><figure><img src="images/concretebench-1.jpg" width="1438" height="693" loading="lazy" alt="Concrete Bench, render"><figcaption>Render</figcaption></figure><figure><img src="images/concretebench-2.jpg" width="1254" height="550" loading="lazy" alt="Concrete Bench, render"><figcaption>Render</figcaption></figure></div>
+         <div><p>A cantilever bench that starts and ends with one of his basic chair shapes.</p></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>Concrete</dd></div></dl>
+       </div></li><li class="work" id="work-toddler" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-toddler">
+         <span class="title">Toddler Bike</span>
+         <span class="meta"><b>2014</b>MK I, MK II</span>
+       </button></h2>
+       <div class="body" id="b-toddler">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Toddler Bike"><figure><img src="images/toddler-1.jpg" width="1600" height="734" loading="lazy" alt="Toddler Bike, render"><figcaption>Render</figcaption></figure><figure><img src="images/toddler-2.jpg" width="1438" height="742" loading="lazy" alt="Toddler Bike, render"><figcaption>Render</figcaption></figure></div>
+         <div><p>A toddler bike made from a single piece of aluminium.</p></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>Aluminium</dd></div></dl>
+       </div></li><li class="work" id="work-homemaker" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-homemaker">
+         <span class="title">Homemaker RCA06</span>
+         <span class="meta"><b>2014</b>Tableware</span>
+       </button></h2>
+       <div class="body" id="b-homemaker">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Homemaker RCA06"><figure><img src="images/homemaker-1.jpg" width="1600" height="1071" loading="lazy" alt="Homemaker RCA06"></figure><figure><img src="images/homemaker-3.jpg" width="1600" height="1071" loading="lazy" alt="Homemaker RCA06"></figure><figure><img src="images/homemaker-2.jpg" width="1162" height="778" loading="lazy" alt="Homemaker RCA06"></figure></div>
+         <div><p>A new reading of Homemaker, the 1957 tableware pattern by Enid Seeney, made with 1882 Ltd.</p><p>The furniture in the pattern is replaced by pieces from his Royal College of Art contemporaries: Peter Marigold, Max Lamb, Joe Malia, Glithero, Oscar Narud, Raw Edges and Study O Portable, and one of his own. Six pieces: dinner plate, side plate, bowl, cup, teapot and jug.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>1882 Ltd</dd></div><div><dt>Medium</dt><dd>Ceramic</dd></div><div><dt>Shown</dt><dd><ul><li>Vivienne Westwood, Milan, 2014</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.pinkblog.it/2014/04/08/fuorisalone-2014-vivienne-westwood-ospita-homemaker-series-by-eyal-burstein-per-1882-ltd" target="_blank" rel="noopener">Pinkblog</a>, 2014</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-greed" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-greed">
+         <span class="title">Greed Table</span>
+         <span class="meta"><b>2013</b>Installation</span>
+       </button></h2>
+       <div class="body" id="b-greed">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Greed Table"><figure><img src="images/greed-1.jpg" width="1438" height="651" loading="lazy" alt="Greed Table, render"><figcaption>Render</figcaption></figure></div>
+         <div><p>A previously banned installation, commissioned by Bloomberg and designed to test the greed of the people who work there.</p><p>A solid 3D-printed water carafe and four cups on a small leather coffee table that displays the current price of gold.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>Bloomberg</dd></div><div><dt>Shown</dt><dd><ul><li>Bloomberg, London, 2013</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-lightcatcher" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-lightcatcher">
+         <span class="title">Light Catcher</span>
+         <span class="meta"><b>2013</b>Timepiece</span>
+       </button></h2>
+       <div class="body" id="b-lightcatcher">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Light Catcher"><figure><img src="images/lightcatcher-2.jpg" width="1600" height="1066" loading="lazy" alt="Light Catcher"></figure><figure><img src="images/lightcatcher-1.jpg" width="1067" height="1600" loading="lazy" alt="Light Catcher"></figure><figure><img src="images/lightcatcher-3.jpg" width="1600" height="1067" loading="lazy" alt="Light Catcher"></figure></div>
+         <div><p>A passive timepiece that comes to life when sunlight touches it; the light moving through the piece shows time passing.</p><p>First shown at Wallpaper* Handmade in Milan. A descendant of the Tax Bench.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>Wallpaper*</dd></div><div><dt>Available</dt><dd><a href="https://www.pamono.eu/light-catcher-table-piece-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>Wallpaper* Handmade, Milan, 2013</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-flatpack" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-flatpack">
+         <span class="title">Flat-pack Lamp</span>
+         <span class="meta"><b>2013</b>Lamp</span>
+       </button></h2>
+       <div class="body" id="b-flatpack">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Flat-pack Lamp"><figure><img src="images/flatpack-1.jpg" width="1600" height="1071" loading="lazy" alt="Flat-pack Lamp"></figure><figure><img src="images/flatpack-2.jpg" width="576" height="578" loading="lazy" alt="Flat-pack Lamp, render"><figcaption>Render</figcaption></figure></div>
+         <div><p>A small LED bedside lamp: a copper base and an acrylic ‘bulb’. It dims with the angle of the bulb.</p></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>Copper, acrylic, LED</dd></div></dl>
+       </div></li><li class="work" id="work-hypoxy" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-hypoxy">
+         <span class="title">Hypoxy</span>
+         <span class="meta"><b>2013</b>Sideboard</span>
+       </button></h2>
+       <div class="body" id="b-hypoxy">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Hypoxy"><figure><img src="images/epoxy-1.jpg" width="1024" height="577" loading="lazy" alt="Hypoxy, render"><figcaption>Render</figcaption></figure><figure><img src="images/epoxy-2.jpg" width="1363" height="578" loading="lazy" alt="Hypoxy, render"><figcaption>Render</figcaption></figure></div>
+         <div><p>A glass sideboard on wooden legs. The lamp and the vase are permanently attached to the glass.</p></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>Glass, wood</dd></div></dl>
+       </div></li><li class="work" id="work-security" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-security">
+         <span class="title">Security Table</span>
+         <span class="meta"><b>2012</b>Concrete, glass, rebar</span>
+       </button></h2>
+       <div class="body" id="b-security">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Security Table"><figure><img src="images/pearllam-3.jpg" width="1438" height="742" loading="lazy" alt="Security Table, security table, render"><figcaption>Security Table, render</figcaption></figure><figure><img src="images/pearllam-1.jpg" width="1402" height="693" loading="lazy" alt="Security Table, bridge table, render"><figcaption>Bridge Table, render</figcaption></figure><figure><img src="images/pearllam-2.jpg" width="1142" height="735" loading="lazy" alt="Security Table, form work, render"><figcaption>Form Work, render</figcaption></figure></div>
+         <div><p>Invited by Pearl Lam to tour artisan workshops in China, what stayed with him was the unfinished concrete, leaking rust into the countryside.</p><p>Three pieces in concrete, glass and rebar: Bridge Table, Form Work, and Security Table, topped with the glass shards once cast onto walls to stop people climbing over.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>Pearl Lam</dd></div><div><dt>Objects</dt><dd>Bridge Table, Form Work, Security Table</dd></div></dl>
+       </div></li><li class="work" id="work-taxbench" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-taxbench">
+         <span class="title">Tax Bench</span>
+         <span class="meta"><b>2012</b>Furniture</span>
+       </button></h2>
+       <div class="body" id="b-taxbench">
+         
+         <div><p>Furniture in concrete and crystal, made for the tenth year of Swarovski Crystal Palace: part handmade art, part machine-made design.</p><p>A 2.5-metre black bench and three concrete chairs, with the whole booth designed around them.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>Swarovski Crystal Palace</dd></div><div><dt>Medium</dt><dd>Concrete, crystal, wood, Perspex</dd></div><div><dt>Shown</dt><dd><ul><li>Design Museum, London, 2012</li><li>Design Miami/Basel, 2012</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.hauteresidence.com/a-decade-of-decadence-eyal-bursteins-beta-celebrates-10-years-of-swarovski-project/" target="_blank" rel="noopener">Haute Residence</a>, 2012</li><li><a href="https://luxatic.com/furniture-inspired-from-swarovski-crystals-by-eyal-burstein" target="_blank" rel="noopener">Luxatic</a>, 2012</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-bubble" data-kind="systems"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-bubble">
+         <span class="title">Bubble Screen</span>
+         <span class="meta"><b>2006, 2012</b>Interactive screen</span>
+       </button></h2>
+       <div class="body" id="b-bubble">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Bubble Screen"><figure><img src="images/bubble-1.jpg" width="1600" height="1200" loading="lazy" alt="Bubble Screen, prototype"><figcaption>Prototype</figcaption></figure><figure><img src="images/bubble-2.jpg" width="1600" height="1200" loading="lazy" alt="Bubble Screen, prototype"><figcaption>Prototype</figcaption></figure><figure><img src="images/bubble-3.jpg" width="1600" height="1200" loading="lazy" alt="Bubble Screen, prototype"><figcaption>Prototype</figcaption></figure></div>
+         <div><p>An interactive screen that uses air bubbles in liquid as pixels. Commissioned by Shell.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>Shell</dd></div><div><dt>Size</dt><dd>2 m high, 750 kg</dd></div><div><dt>Medium</dt><dd>Perspex, viscous liquid, electronics</dd></div></dl>
+       </div></li><li class="work" id="work-scaffolding" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-scaffolding">
+         <span class="title">Scaffolding Brut</span>
+         <span class="meta"><b>2011</b>Porcelain</span>
+       </button></h2>
+       <div class="body" id="b-scaffolding">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Scaffolding Brut"><figure><img src="images/scaffolding-1.jpg" width="1600" height="869" loading="lazy" alt="Scaffolding Brut"></figure><figure><img src="images/scaffolding-2.jpg" width="1600" height="1067" loading="lazy" alt="Scaffolding Brut"></figure><figure><img src="images/scaffolding-3.jpg" width="1600" height="1071" loading="lazy" alt="Scaffolding Brut"></figure></div>
+         <div><p>Scaffolding has existed since antiquity and covers our cities almost permanently. Could it become a beautiful part of our lives?</p><p>Scaffolding joints cast in glazed porcelain, for people who live behind it, and a scaffolding light for the people who walk under it.</p></div>
+         <dl class="facts"><div><dt>Medium</dt><dd>Porcelain</dd></div><div><dt>Available</dt><dd>Scaffolding Lamp at <a href="https://www.pamono.com/scaffolding-lamp-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>Victoria and Albert Museum, London, 2011</li><li>Cheongju International Craft Biennale, Korea</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.dezeen.com/tag/beta-tank/" target="_blank" rel="noopener">Dezeen</a>, 2011</li><li><a href="https://www.protein.xyz/scaffolding-brut/" target="_blank" rel="noopener">Protein</a>, 2011</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-bside" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-bside">
+         <span class="title">B-side Table</span>
+         <span class="meta"><b>2011</b>Taxing Art series</span>
+       </button></h2>
+       <div class="body" id="b-bside">
+         
+         <div><p>The last object in the Taxing Art series, commissioned by Dilmos in Milan.</p><p>Half industrial, half carved by hand. One side copies the IKEA Lack side table. The other is made as hard as possible to produce by hand. The two fuse into one object that is difficult to classify.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>Dilmos, Milan</dd></div><div><dt>Available</dt><dd><a href="https://www.pamono.com/b-side-side-table-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>Dilmos, Milan, 2011</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://yatzer.com/node/1870" target="_blank" rel="noopener">Yatzer</a></li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-taxingart" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-taxingart">
+         <span class="title">Taxing Art</span>
+         <span class="meta"><b>2010–12</b>Objects, book</span>
+       </button></h2>
+       <div class="body" id="b-taxingart">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Taxing Art"><figure><img src="images/taxingart-1.jpg" width="1600" height="1168" loading="lazy" alt="Taxing Art, chanimals"><figcaption>Chanimals</figcaption></figure><figure><img src="images/taxingart-2.jpg" width="1600" height="1071" loading="lazy" alt="Taxing Art, t228/89"><figcaption>T228/89</figcaption></figure><figure><img src="images/taxingart-3.jpg" width="956" height="640" loading="lazy" alt="Taxing Art, t228/89, detail"><figcaption>T228/89, detail</figcaption></figure><figure><img src="images/taxingart-4.jpg" width="1600" height="1071" loading="lazy" alt="Taxing Art, chanimals, playground"><figcaption>Chanimals, playground</figcaption></figure></div>
+         <div><p>Tax law treats art and design differently. In Germany, art is sold at 7% VAT and design at 19%. Taxing Art is a set of objects built to sit on that line.</p><p>They travelled unclassified, so customs officers had to rule on the spot whether each was art or design. Box of Loose Hammers, Chanimals, and T228/89, a table of 119 rotating pyramids that is furniture one way up and sculpture the other.</p><p>The border crossings became a book.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>Design Miami/Basel, W Hotels</dd></div><div><dt>Objects</dt><dd>Box of Loose Hammers, Chanimals, T228/89</dd></div><div><dt>Book</dt><dd>Taxing Art: When Objects Travel, Gestalten, 2011</dd></div><div><dt>Available</dt><dd>Chanimals at <a href="https://www.pamono.com/chanimals-sculptures-by-studio-eyal-burstein-set-of-3" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>Tribeca Film Festival, Doha, 2010</li><li>W Hotel, Barcelona, 2010</li><li>Design Miami/Basel, 2010</li><li>Boghossian Foundation, Brussels</li><li>Gestalten Space, Berlin</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://asaculturesection.org/2023/07/31/taxing-and-the-boundaries-of-art-nathalie-heinich/" target="_blank" rel="noopener">ASA Culture Section</a>, 2023</li><li><a href="https://www.metalocus.es/en/news/taxing-art-when-objects-travel" target="_blank" rel="noopener">Metalocus</a>, 2011</li><li><a href="https://forward.com/schmooze/138628/customs-officials-as-curators/" target="_blank" rel="noopener">The Forward / Haaretz</a>, 2011</li><li><a href="https://www.domusweb.it/en/design/2010/07/10/taxing-art-creativity-in-the-internet-era.html" target="_blank" rel="noopener">Domus</a>, 2010</li><li><a href="https://www.trendhunter.com/trends/beta-tank-t228-89" target="_blank" rel="noopener">Trend Hunter</a>, 2010</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-galila" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-galila">
+         <span class="title">Galila Chair</span>
+         <span class="meta"><b>2010</b>Taxing Art series</span>
+       </button></h2>
+       <div class="body" id="b-galila">
+         
+         <div><p>A chair with turning panels. With the pyramids up it has no function, and is art at 7% VAT. With the pyramids down it is a chair, at 19%.</p></div>
+         <dl class="facts"><div><dt>Also known as</dt><dd>Pyramid Chair, Galila Gelb</dd></div><div><dt>Available</dt><dd><a href="https://www.pamono.com/pyramid-chair-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a></dd></div><div><dt>Shown</dt><dd><ul><li>DMY Design Gallery, Berlin, 2010</li><li>Latvian National Museum of Art, Riga</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.dezeen.com/?p=105715" target="_blank" rel="noopener">Dezeen</a>, 2010</li><li><a href="https://detnk.com/node/8916.html" target="_blank" rel="noopener">Detnk</a>, 2010</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-perception" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-perception">
+         <span class="title">Perception Project</span>
+         <span class="meta"><b>2010</b>Environment</span>
+       </button></h2>
+       <div class="body" id="b-perception">
+         
+         <div><p>An immersive environment for Fendi in Milan, built from illusion patterns. More than 300 square metres, hung with four kilometres of printed tarpaulin.</p></div>
+         <dl class="facts"><div><dt>With</dt><dd>Fendi</dd></div><div><dt>Medium</dt><dd>Fabric, tarpaulin, helium, concrete</dd></div><div><dt>Shown</dt><dd><ul><li>Fendi, Milan, 2010</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-mindchair" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-mindchair">
+         <span class="title">Mind Chair</span>
+         <span class="meta"><b>2008</b>Sensory substitution</span>
+       </button></h2>
+       <div class="body" id="b-mindchair">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Mind Chair"><figure><img src="images/sensory-1.jpg" width="1600" height="1209" loading="lazy" alt="Mind Chair, model, with peter marigold"><figcaption>Model, with Peter Marigold</figcaption></figure><figure><img src="images/sensory-4.jpg" width="1600" height="1070" loading="lazy" alt="Mind Chair, working chair"><figcaption>Working chair</figcaption></figure></div>
+         <div><p>A chair that sends moving images to the sitter through their back. A camera drives a grid of 400 solenoids in the backrest, reviving the sensory substitution work of Paul Bach-y-Rita.</p><p>The first model was made with Peter Marigold. The working chair was used in a street experiment: can people see with their backs?</p></div>
+         <dl class="facts"><div><dt>Studio</dt><dd>Beta Tank</dd></div><div><dt>With</dt><dd>Peter Marigold</dd></div><div><dt>Shown</dt><dd><ul><li>Wellcome Trust, London</li><li>MoMA, New York, 2008</li><li>DMY Design Gallery, Berlin, 2010</li></ul></dd></div><div><dt>Press</dt><dd><ul><li><a href="https://www.trendhunter.com/trends/mind-chair-ii" target="_blank" rel="noopener">Trend Hunter</a>, 2008</li><li><a href="https://www.trendhunter.com/trends/mind-chair-thought-changing-chair" target="_blank" rel="noopener">Trend Hunter</a>, 2008</li><li><a href="https://coolhunting.com/design/mind-chair-by-b/" target="_blank" rel="noopener">Cool Hunting</a>, 2008</li><li><a href="https://gizmodo.com/mind-chair-now-in-wood-working-model-5016683" target="_blank" rel="noopener">Gizmodo</a>, 2008</li><li><a href="https://www.dezeen.com/?p=13863" target="_blank" rel="noopener">Dezeen</a>, 2008</li><li><a href="https://www.dezeen.com/?p=9283" target="_blank" rel="noopener">Dezeen</a>, 2008</li><li><a href="https://makezine.com/article/home/furniture/chair-transmits-images-vi" target="_blank" rel="noopener">Make</a></li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-eyecandy" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-eyecandy">
+         <span class="title">Eye Candy</span>
+         <span class="meta"><b>2008</b>Sensory substitution</span>
+       </button></h2>
+       <div class="body" id="b-eyecandy">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Eye Candy"><figure><img src="images/sensory-2.jpg" width="1600" height="1200" loading="lazy" alt="Eye Candy"></figure><figure><img src="images/sensory-3.jpg" width="760" height="502" loading="lazy" alt="Eye Candy"></figure></div>
+         <div><p>A lollipop fitted with electrodes that would send images to the brain through the tongue.</p><p>It was sold in flavours by a spoof company, Eye Candy Can, to test whether demand could pull a technology into production. Orders came in.</p></div>
+         <dl class="facts"><div><dt>Studio</dt><dd>Beta Tank</dd></div><div><dt>Collection</dt><dd>MoMA, New York</dd></div><div><dt>Shown</dt><dd><ul><li>Jeffrey Deitch, New York, 2008</li><li>MoMA, New York, 2008</li><li>Ars Electronica, Linz</li></ul></dd></div></dl>
+       </div></li><li class="work" id="work-prison" data-kind="research"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-prison">
+         <span class="title">Beta Prison</span>
+         <span class="meta"><b>2008–</b>Research</span>
+       </button></h2>
+       <div class="body" id="b-prison">
+         <div class="gal" tabindex="0" role="group" aria-label="Images of Beta Prison"><figure><img src="images/prison-1.jpg" width="767" height="432" loading="lazy" alt="Beta Prison, render"><figcaption>Render</figcaption></figure><figure><img src="images/prison-2.jpg" width="640" height="480" loading="lazy" alt="Beta Prison, render"><figcaption>Render</figcaption></figure></div>
+         <div><p>Prisons are an ancient and inefficient way of dealing with crime. Beta Prison is a moving building that responds to each prisoner’s progress, designed for rehabilitation.</p></div>
+         <dl class="facts"><div><dt>Status</dt><dd>Ongoing research</dd></div></dl>
+       </div></li><li class="work" id="work-usb" data-kind="objects"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-usb">
+         <span class="title">USB Stone</span>
+         <span class="meta">Beta Tank</span>
+       </button></h2>
+       <div class="body" id="b-usb">
+         
+         <div></div>
+         <dl class="facts"><div><dt>Studio</dt><dd>Beta Tank</dd></div></dl>
+       </div></li></ul>
+  </section>
+
+
+  <section class="sheet" id="exhibitions">
+    <h2>Exhibitions</h2>
+    <ul class="rows" id="exRows"><li><span class="y">2023</span><span>I Love My Body</span><span class="v">Material, Zurich</span><span class="w"><button type="button" class="linkbtn" data-go="ilmb">I Love My Body</button></span></li><li><span class="y">2019</span><span>Dr. Hauschka commission</span><span class="v">Nomad, Palazzo Van Axel, Venice</span><span class="w"><button type="button" class="linkbtn" data-go="hauschka">Dr. Hauschka</button></span></li><li><span class="y">2014</span><span>Homemaker RCA06</span><span class="v">Vivienne Westwood, Milan</span><span class="w"><button type="button" class="linkbtn" data-go="homemaker">Homemaker RCA06</button></span></li><li><span class="y">2013</span><span>Waste Not Want It</span><span class="v">Bloomberg, London</span><span class="w"><button type="button" class="linkbtn" data-go="greed">Greed Table</button></span></li><li><span class="y">2013</span><span>Light Catcher</span><span class="v">Wallpaper* Handmade, Milan</span><span class="w"><button type="button" class="linkbtn" data-go="lightcatcher">Light Catcher</button></span></li><li><span class="y">2012</span><span>Tax Bench, Digital Crystal</span><span class="v">Design Museum, London</span><span class="w"><button type="button" class="linkbtn" data-go="taxbench">Tax Bench</button></span></li><li><span class="y">2012</span><span>Tax Bench, Swarovski Crystal Palace</span><span class="v">Design Miami/Basel</span><span class="w"><button type="button" class="linkbtn" data-go="taxbench">Tax Bench</button></span></li><li><span class="y">2011</span><span>Scaffolding Brut</span><span class="v">Victoria and Albert Museum, London</span><span class="w"><button type="button" class="linkbtn" data-go="scaffolding">Scaffolding Brut</button></span></li><li><span class="y">2011</span><span>B-side Table, Unison</span><span class="v">Dilmos, Milan</span><span class="w"><button type="button" class="linkbtn" data-go="bside">B-side Table</button></span></li><li><span class="y">2010</span><span>Thoughts in Objects, solo show</span><span class="v">DMY Design Gallery, Berlin</span><span class="w"><button type="button" class="linkbtn" data-go="galila">Galila Chair</button></span></li><li><span class="y">2010</span><span>W Hotel</span><span class="v">Tribeca Film Festival, Doha</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">2010</span><span>Taxing Art</span><span class="v">W Hotel, Barcelona</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">2010</span><span>Perception Project</span><span class="v">Fendi, Milan</span><span class="w"><button type="button" class="linkbtn" data-go="perception">Perception Project</button></span></li><li><span class="y">2010</span><span>Designer of the Future Award</span><span class="v">Design Miami/Basel</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">2008</span><span>Art Parade</span><span class="v">Jeffrey Deitch, New York</span><span class="w"><button type="button" class="linkbtn" data-go="eyecandy">Eye Candy</button></span></li><li><span class="y">2008</span><span>Design and the Elastic Mind</span><span class="v">MoMA, New York</span><span class="w"><button type="button" class="linkbtn" data-go="eyecandy">Eye Candy</button></span></li><li><span class="y">—</span><span>Pyramid Chair</span><span class="v">Latvian National Museum of Art, Riga</span><span class="w"><button type="button" class="linkbtn" data-go="galila">Galila Chair</button></span></li><li><span class="y">—</span><span>Taxing Art</span><span class="v">Boghossian Foundation, Brussels</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">—</span><span>Invisible Design</span><span class="v">Spazio Logotel, Milan</span><span class="w"></span></li><li><span class="y">—</span><span>Scaffolding Brut</span><span class="v">Cheongju International Craft Biennale, Korea</span><span class="w"><button type="button" class="linkbtn" data-go="scaffolding">Scaffolding Brut</button></span></li><li><span class="y">—</span><span>Solo show</span><span class="v">Gestalten Space, Berlin</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">—</span><span>13,798 Grams of Design</span><span class="v">Milan</span><span class="w"></span></li><li><span class="y">—</span><span>Seeing Myself See</span><span class="v">Wellcome Trust, London</span><span class="w"><button type="button" class="linkbtn" data-go="mindchair">Mind Chair</button></span></li><li><span class="y">—</span><span>Eye Candy</span><span class="v">Ars Electronica, Linz</span><span class="w"><button type="button" class="linkbtn" data-go="eyecandy">Eye Candy</button></span></li><li><span class="y">—</span><span>International Design Biennial</span><span class="v">Saint-Étienne</span><span class="w"></span></li></ul>
+    <h3>Collections</h3>
+    <ul class="rows"><li><span class="y"></span><span>The Museum of Modern Art, New York</span><span class="v">Permanent collection</span><span class="w"><button type="button" class="linkbtn" data-go="eyecandy">Eye Candy</button></span></li></ul>
+    <h3>Awards</h3>
+    <ul class="rows"><li><span class="y">2010</span><span>Designer of the Future</span><span class="v">Design Miami/Basel</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li></ul>
+  </section>
+
+  <section class="sheet" id="press">
+    <h2>Press</h2>
+    <ul class="rows" id="prRows"><li><span class="y">2023</span><span><a href="https://asaculturesection.org/2023/07/31/taxing-and-the-boundaries-of-art-nathalie-heinich/" target="_blank" rel="noopener">Taxing and the Boundaries of Art, Nathalie Heinich</a></span><span class="v">ASA Culture Section</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">2014</span><span><a href="https://berlinartlink.com/?p=66610" target="_blank" rel="noopener">Studio visit: Eyal Burstein</a></span><span class="v">Berlin Art Link</span><span class="w"></span></li><li><span class="y">2014</span><span><a href="https://www.pinkblog.it/2014/04/08/fuorisalone-2014-vivienne-westwood-ospita-homemaker-series-by-eyal-burstein-per-1882-ltd" target="_blank" rel="noopener">Fuorisalone 2014: Vivienne Westwood hosts Homemaker</a></span><span class="v">Pinkblog</span><span class="w"><button type="button" class="linkbtn" data-go="homemaker">Homemaker RCA06</button></span></li><li><span class="y">2014</span><span><a href="https://www.freundevonfreunden.com/design/eyal-burstein/" target="_blank" rel="noopener">Interview: Eyal Burstein</a></span><span class="v">Freunde von Freunden</span><span class="w"></span></li><li><span class="y">2012</span><span><a href="https://www.hauteresidence.com/a-decade-of-decadence-eyal-bursteins-beta-celebrates-10-years-of-swarovski-project/" target="_blank" rel="noopener">A Decade of Decadence: Eyal Burstein’s ‘Beta’</a></span><span class="v">Haute Residence</span><span class="w"><button type="button" class="linkbtn" data-go="taxbench">Tax Bench</button></span></li><li><span class="y">2012</span><span><a href="https://luxatic.com/furniture-inspired-from-swarovski-crystals-by-eyal-burstein" target="_blank" rel="noopener">Furniture inspired by Swarovski crystals</a></span><span class="v">Luxatic</span><span class="w"><button type="button" class="linkbtn" data-go="taxbench">Tax Bench</button></span></li><li><span class="y">2011</span><span><a href="https://www.dezeen.com/tag/beta-tank/" target="_blank" rel="noopener">Scaffolding Brut by Beta Tank</a></span><span class="v">Dezeen</span><span class="w"><button type="button" class="linkbtn" data-go="scaffolding">Scaffolding Brut</button></span></li><li><span class="y">2011</span><span><a href="https://www.protein.xyz/scaffolding-brut/" target="_blank" rel="noopener">Scaffolding Brut</a></span><span class="v">Protein</span><span class="w"><button type="button" class="linkbtn" data-go="scaffolding">Scaffolding Brut</button></span></li><li><span class="y">2011</span><span><a href="https://www.metalocus.es/en/news/taxing-art-when-objects-travel" target="_blank" rel="noopener">Taxing Art. When Objects Travel (Gestalten TV)</a></span><span class="v">Metalocus</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">2011</span><span><a href="https://forward.com/schmooze/138628/customs-officials-as-curators/" target="_blank" rel="noopener">Customs Officials as Curators</a></span><span class="v">The Forward / Haaretz</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">2010</span><span><a href="https://www.dezeen.com/?p=105715" target="_blank" rel="noopener">Taxing Art by Beta Tank</a></span><span class="v">Dezeen</span><span class="w"><button type="button" class="linkbtn" data-go="galila">Galila Chair</button></span></li><li><span class="y">2010</span><span><a href="https://detnk.com/node/8916.html" target="_blank" rel="noopener">Galila Gelb chair by Beta Tank</a></span><span class="v">Detnk</span><span class="w"><button type="button" class="linkbtn" data-go="galila">Galila Chair</button></span></li><li><span class="y">2010</span><span><a href="https://www.domusweb.it/en/design/2010/07/10/taxing-art-creativity-in-the-internet-era.html" target="_blank" rel="noopener">Taxing Art. Creativity in the Internet era</a></span><span class="v">Domus</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">2010</span><span><a href="https://www.trendhunter.com/trends/beta-tank-t228-89" target="_blank" rel="noopener">Beta Tank T228/89</a></span><span class="v">Trend Hunter</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">2008</span><span><a href="https://www.trendhunter.com/trends/mind-chair-ii" target="_blank" rel="noopener">The Mind Chair Projects Into Your Head</a></span><span class="v">Trend Hunter</span><span class="w"><button type="button" class="linkbtn" data-go="mindchair">Mind Chair</button></span></li><li><span class="y">2008</span><span><a href="https://www.trendhunter.com/trends/mind-chair-thought-changing-chair" target="_blank" rel="noopener">Mind Chair</a></span><span class="v">Trend Hunter</span><span class="w"><button type="button" class="linkbtn" data-go="mindchair">Mind Chair</button></span></li><li><span class="y">2008</span><span><a href="https://coolhunting.com/design/mind-chair-by-b/" target="_blank" rel="noopener">Mind Chair by Beta Tank</a></span><span class="v">Cool Hunting</span><span class="w"><button type="button" class="linkbtn" data-go="mindchair">Mind Chair</button></span></li><li><span class="y">2008</span><span><a href="https://gizmodo.com/mind-chair-now-in-wood-working-model-5016683" target="_blank" rel="noopener">Mind Chair Now in Wood, Working Model</a></span><span class="v">Gizmodo</span><span class="w"><button type="button" class="linkbtn" data-go="mindchair">Mind Chair</button></span></li><li><span class="y">2008</span><span><a href="https://www.dezeen.com/?p=13863" target="_blank" rel="noopener">Mind Chair by Beta Tank</a></span><span class="v">Dezeen</span><span class="w"><button type="button" class="linkbtn" data-go="mindchair">Mind Chair</button></span></li><li><span class="y">2008</span><span><a href="https://www.dezeen.com/?p=9283" target="_blank" rel="noopener">Mind Chair by Peter Marigold and Beta Tank</a></span><span class="v">Dezeen</span><span class="w"><button type="button" class="linkbtn" data-go="mindchair">Mind Chair</button></span></li><li><span class="y">—</span><span><a href="https://makezine.com/article/home/furniture/chair-transmits-images-vi" target="_blank" rel="noopener">Chair transmits images via touch</a></span><span class="v">Make</span><span class="w"><button type="button" class="linkbtn" data-go="mindchair">Mind Chair</button></span></li><li><span class="y">—</span><span><a href="https://www.pamono.com/designers/eyal-burstein" target="_blank" rel="noopener">Designer profile and works for sale</a></span><span class="v">Pamono</span><span class="w"></span></li><li><span class="y">—</span><span><a href="https://yatzer.com/node/1870" target="_blank" rel="noopener">Taxing Art and the B-side Table</a></span><span class="v">Yatzer</span><span class="w"><button type="button" class="linkbtn" data-go="bside">B-side Table</button></span></li></ul>
+    <h3>Books</h3>
+    <ul class="rows" id="bkRows"><li><span class="y">2013</span><span>Dit is design?</span><span class="v">Jeroen Junte, Terra Lannoo</span><span class="w"></span></li><li><span class="y">2011</span><span>Taxing Art: When Objects Travel</span><span class="v">Eyal Burstein, Gestalten</span><span class="w"><button type="button" class="linkbtn" data-go="taxingart">Taxing Art</button></span></li><li><span class="y">2009</span><span>Colour Mania</span><span class="v">Viction:ary, Hong Kong</span><span class="w"></span></li><li><span class="y">2008</span><span>Design and the Elastic Mind</span><span class="v">Paola Antonelli, The Museum of Modern Art, New York</span><span class="w"><button type="button" class="linkbtn" data-go="eyecandy">Eye Candy</button></span></li><li><span class="y">2008</span><span>crEATe: Eating, Design and Future Food</span><span class="v">Gestalten, Berlin</span><span class="w"></span></li></ul>
+  </section>
+
+  <section class="about" id="about">
+    <div>
+      <h2>About</h2>
+      <p class="lede">Eyal Burstein is a designer and artist. He makes objects, and lately systems, that ask who decides what a thing is and what it’s worth.</p>
+      <p class="more">He studied at the London College of Printing and then Design Interactions at the Royal College of Art, graduating in 2006. In 2007 he founded Beta Tank, a conceptual product design practice, joined in 2008 by Michele Gauler. The studio worked from London and then Berlin, and was named Designer of the Future by Design Miami/Basel in 2010.</p>
+      <p class="more">The work is in the permanent collection of MoMA in New York and has been shown at the Design Museum in London and the V&amp;A. His book <em>Taxing Art: When Objects Travel</em> was published by Gestalten in 2011.</p>
+      <p class="more">Since 2013 he has worked under his own name as Studio Eyal Burstein. Berlin, Limassol.</p>
+      <p class="more">Commissions: Swarovski, Fendi, Shell, Bloomberg, W Hotels, Wallpaper*, Dr. Hauschka, 1882 Ltd, Gestalten, Design Miami, Dilmos, HSBC Private Banking.</p>
+    </div>
+    <div id="contact">
+      <h2>Contact</h2>
+      <dl class="facts">
+        <div><dt>Email</dt><dd><a href="mailto:studio@eyalburstein.com">studio@eyalburstein.com</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/eyal_burstein" target="_blank" rel="noopener">@eyal_burstein</a></dd></div>
+        <div><dt>Studio</dt><dd>Berlin, Limassol</dd></div>
+      </dl>
+    </div>
+  </section>
+
+<section class="sheet legal" id="legal">
+  <h3>Imprint</h3>
+  <p>Eyal Burstein, Studio Eyal Burstein<br>Berlin, Limassol<br><a href="mailto:studio@eyalburstein.com">studio@eyalburstein.com</a></p>
+  <p>Responsible for the content of this site: Eyal Burstein.</p>
+  <h3>Privacy</h3>
+  <p>This site sets no cookies, runs no analytics or tracking, and has no forms. Fonts and images are served from this site, not from third parties.</p>
+  <p>The site is hosted on GitHub Pages (GitHub, Inc., USA). When you open it, GitHub’s servers receive your IP address and log it for security purposes. That is the only personal data processed, on the basis of the legitimate interest in running a secure website (Art. 6(1)(f) GDPR).</p>
+  <p>Links to other sites and to Instagram are plain links. Nothing is sent to them until you click.</p>
+  <p>If you email the studio, your message is used only to answer you. You can ask what data is held about you, or have it corrected or deleted, at <a href="mailto:studio@eyalburstein.com">studio@eyalburstein.com</a>, and you can complain to your data protection authority.</p>
+  <p>All images and texts © Eyal Burstein unless credited otherwise.</p>
+</section>
+</main>
+
+<footer>
+  <span>© Eyal Burstein</span>
+  <span><a href="#legal">Imprint and privacy</a> &nbsp; <a href="#top">Back to top</a></span>
+</footer>
+
+<script>
+  // WORKS: one entry per work. Only confirmed text. img: [file, width, height, caption?]
+  const WORKS = [
+    { id:"sphere", title:"Untitled Sphere 01", year:"In progress", kind:"art", label:"Installation",
+      text:["An eight-metre mirrored sphere, inflated and anchored offshore, reflecting sea, sky and shoreline as the light and weather change.",
+            "First proposed for Nazaré, Portugal, 450 metres off the beach. Now planned for Limassol."],
+      facts:[["Medium","Mirrored PVC, air, anchors"],["Size","8 m diameter"],["Status","Proposal"]],
+      img:[["sphere-1",1024,768,"Visualisation"],["sphere-2",1024,768,"Visualisation"],["sphere-3",1024,768,"Visualisation"]] },
+    { id:"rtp", title:"Right to Print", year:"In progress", kind:"systems", label:"Generative tiles",
+      text:["Generative tile designs written to the Ethereum blockchain. Each tile’s parameters are stored on-chain, so the design can be drawn again from the record alone.",
+            "Two generators so far: Wood Rings and Terrazzo."],
+      facts:[["Medium","On-chain generative design"],["Status","Test network"]] },
+    { id:"ilmb", title:"I Love My Body", year:"2023–", kind:"art", label:"Performance, film",
+      text:["A touring exhibition about discomfort. Each visitor is filmed alone, arms out, holding a weight in each hand until they can’t.",
+            "The portraits join one continuous film that grows at every stop. It began in Zurich and travels on to remote places across Switzerland."],
+      facts:[["Medium","Filmed performance, installation"],["Site",'<a href="https://ilovemybody.work" target="_blank" rel="noopener">ilovemybody.work</a>']],
+      img:[["ilmb-1",1280,853],["ilmb-2",1600,1200],["ilmb-3",1600,1200]] },
+    { id:"secondbrain", title:"SecondBrain", year:"", kind:"systems", label:"iOS app",
+      text:[], facts:[["Medium","iOS app"]] },
+    { id:"cozy", title:"Seeking Cozy", year:"2019–", kind:"research", label:"Research, objects",
+      text:["Comfort has made us physically weak and mentally lazy. Seeking Cozy puts small daily obstacles back into the home.",
+            "A pendant lamp strong enough to swing from. Shelves you have to climb to reach. A water chamber you fill by crank."],
+      facts:[["Objects","Pendant Lamp, Climbing Shelves, Water Chamber"]],
+      img:[["cozy-1",1363,578,"Climbing Shelves, render"],["cozy-2",1363,578,"Pendant Lamp, render"],["cozy-3",1086,578,"Water Chamber, render"]] },
+    { id:"digitalchairs", title:"Digital Chairs", year:"2019–21", kind:"objects", label:"3D-printed chairs",
+      text:["The chair was never meant for constant use. It was a symbol of dignity or state, a sculpture for others to see.",
+            "A series of 3D-printed chairs: Chaise Long, Ghost Chair, Yves Klein."],
+      facts:[["Medium","3D print"]],
+      img:[["digitalchairs-1",1402,693,"Yves Klein, render"],["digitalchairs-2",1600,1200,"Chaise Long, model"]] },
+    { id:"security", title:"Security Table", year:"2012", kind:"objects", label:"Concrete, glass, rebar",
+      text:["Invited by Pearl Lam to tour artisan workshops in China, what stayed with him was the unfinished concrete, leaking rust into the countryside.",
+            "Three pieces in concrete, glass and rebar: Bridge Table, Form Work, and Security Table, topped with the glass shards once cast onto walls to stop people climbing over."],
+      facts:[["With","Pearl Lam"],["Objects","Bridge Table, Form Work, Security Table"]],
+      img:[["pearllam-3",1438,742,"Security Table, render"],["pearllam-1",1402,693,"Bridge Table, render"],["pearllam-2",1142,735,"Form Work, render"]] },
+    { id:"hauschka", title:"Dr. Hauschka", year:"2019", kind:"art", label:"Installation",
+      text:["An installation commissioned by Dr. Hauschka, shown at Nomad in Venice."],
+      facts:[["With","Dr. Hauschka / WALA"]],
+      img:[["hauschka-2",1600,1200],["hauschka-3",1067,1600]] },
+    { id:"greed", title:"Greed Table", year:"2013", kind:"objects", label:"Installation",
+      text:["A previously banned installation, commissioned by Bloomberg and designed to test the greed of the people who work there.",
+            "A solid 3D-printed water carafe and four cups on a small leather coffee table that displays the current price of gold."],
+      facts:[["With","Bloomberg"]],
+      img:[["greed-1",1438,651,"Render"]] },
+    { id:"concretebench", title:"Concrete Bench", year:"2019", kind:"objects", label:"Bench",
+      text:["A cantilever bench that starts and ends with one of his basic chair shapes."],
+      facts:[["Medium","Concrete"]],
+      img:[["concretebench-1",1438,693,"Render"],["concretebench-2",1254,550,"Render"]] },
+    { id:"flatpack", title:"Flat-pack Lamp", year:"2013", kind:"objects", label:"Lamp",
+      text:["A small LED bedside lamp: a copper base and an acrylic ‘bulb’. It dims with the angle of the bulb."],
+      facts:[["Medium","Copper, acrylic, LED"]],
+      img:[["flatpack-1",1600,1071],["flatpack-2",576,578,"Render"]] },
+    { id:"hypoxy", title:"Hypoxy", year:"2013", kind:"objects", label:"Sideboard",
+      text:["A glass sideboard on wooden legs. The lamp and the vase are permanently attached to the glass."],
+      facts:[["Medium","Glass, wood"]],
+      img:[["epoxy-1",1024,577,"Render"],["epoxy-2",1363,578,"Render"]] },
+    { id:"toddler", title:"Toddler Bike", year:"2014", kind:"objects", label:"MK I, MK II",
+      text:["A toddler bike made from a single piece of aluminium."],
+      facts:[["Medium","Aluminium"]],
+      img:[["toddler-1",1600,734,"Render"],["toddler-2",1438,742,"Render"]] },
+    { id:"lightcatcher", title:"Light Catcher", year:"2013", kind:"objects", label:"Timepiece",
+      text:["A passive timepiece that comes to life when sunlight touches it; the light moving through the piece shows time passing.","First shown at Wallpaper* Handmade in Milan. A descendant of the Tax Bench."],
+      facts:[["With","Wallpaper*"],["Available",'<a href="https://www.pamono.eu/light-catcher-table-piece-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a>']],
+      img:[["lightcatcher-2",1600,1066],["lightcatcher-1",1067,1600],["lightcatcher-3",1600,1067]] },
+    { id:"homemaker", title:"Homemaker RCA06", year:"2014", kind:"objects", label:"Tableware",
+      text:["A new reading of Homemaker, the 1957 tableware pattern by Enid Seeney, made with 1882 Ltd.",
+            "The furniture in the pattern is replaced by pieces from his Royal College of Art contemporaries: Peter Marigold, Max Lamb, Joe Malia, Glithero, Oscar Narud, Raw Edges and Study O Portable, and one of his own. Six pieces: dinner plate, side plate, bowl, cup, teapot and jug."],
+      facts:[["With","1882 Ltd"],["Medium","Ceramic"]],
+      img:[["homemaker-1",1600,1071],["homemaker-3",1600,1071],["homemaker-2",1162,778]] },
+    { id:"bubble", title:"Bubble Screen", year:"2006, 2012", kind:"systems", label:"Interactive screen",
+      text:["An interactive screen that uses air bubbles in liquid as pixels. Commissioned by Shell."],
+      facts:[["With","Shell"],["Size","2 m high, 750 kg"],["Medium","Perspex, viscous liquid, electronics"]],
+      img:[["bubble-1",1600,1200,"Prototype"],["bubble-2",1600,1200,"Prototype"],["bubble-3",1600,1200,"Prototype"]] },
+    { id:"taxbench", title:"Tax Bench", year:"2012", kind:"objects", label:"Furniture",
+      text:["Furniture in concrete and crystal, made for the tenth year of Swarovski Crystal Palace: part handmade art, part machine-made design.",
+            "A 2.5-metre black bench and three concrete chairs, with the whole booth designed around them."],
+      facts:[["With","Swarovski Crystal Palace"],["Medium","Concrete, crystal, wood, Perspex"]] },
+    { id:"scaffolding", title:"Scaffolding Brut", year:"2011", kind:"objects", label:"Porcelain",
+      text:["Scaffolding has existed since antiquity and covers our cities almost permanently. Could it become a beautiful part of our lives?",
+            "Scaffolding joints cast in glazed porcelain, for people who live behind it, and a scaffolding light for the people who walk under it."],
+      facts:[["Medium","Porcelain"],["Available",'Scaffolding Lamp at <a href="https://www.pamono.com/scaffolding-lamp-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a>']],
+      img:[["scaffolding-1",1600,869],["scaffolding-2",1600,1067],["scaffolding-3",1600,1071]] },
+    { id:"bside", title:"B-side Table", year:"2011", kind:"objects", label:"Taxing Art series",
+      text:["The last object in the Taxing Art series, commissioned by Dilmos in Milan.","Half industrial, half carved by hand. One side copies the IKEA Lack side table. The other is made as hard as possible to produce by hand. The two fuse into one object that is difficult to classify."],
+      facts:[["With","Dilmos, Milan"],["Available",'<a href="https://www.pamono.com/b-side-side-table-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a>']] },
+    { id:"taxingart", title:"Taxing Art", year:"2010–12", kind:"objects", label:"Objects, book",
+      text:["Tax law treats art and design differently. In Germany, art is sold at 7% VAT and design at 19%. Taxing Art is a set of objects built to sit on that line.",
+            "They travelled unclassified, so customs officers had to rule on the spot whether each was art or design. Box of Loose Hammers, Chanimals, and T228/89, a table of 119 rotating pyramids that is furniture one way up and sculpture the other.",
+            "The border crossings became a book."],
+      facts:[["With","Design Miami/Basel, W Hotels"],["Objects","Box of Loose Hammers, Chanimals, T228/89"],["Book","Taxing Art: When Objects Travel, Gestalten, 2011"],["Available",'Chanimals at <a href="https://www.pamono.com/chanimals-sculptures-by-studio-eyal-burstein-set-of-3" target="_blank" rel="noopener">Pamono</a>']],
+      img:[["taxingart-1",1600,1168,"Chanimals"],["taxingart-2",1600,1071,"T228/89"],["taxingart-3",956,640,"T228/89, detail"],["taxingart-4",1600,1071,"Chanimals, playground"]] },
+    { id:"galila", title:"Galila Chair", year:"2010", kind:"objects", label:"Taxing Art series",
+      text:["A chair with turning panels. With the pyramids up it has no function, and is art at 7% VAT. With the pyramids down it is a chair, at 19%."],
+      facts:[["Also known as","Pyramid Chair, Galila Gelb"],["Available",'<a href="https://www.pamono.com/pyramid-chair-by-studio-eyal-burstein" target="_blank" rel="noopener">Pamono</a>']] },
+    { id:"perception", title:"Perception Project", year:"2010", kind:"art", label:"Environment",
+      text:["An immersive environment for Fendi in Milan, built from illusion patterns. More than 300 square metres, hung with four kilometres of printed tarpaulin."],
+      facts:[["With","Fendi"],["Medium","Fabric, tarpaulin, helium, concrete"]] },
+    { id:"mindchair", title:"Mind Chair", year:"2008", kind:"objects", label:"Sensory substitution",
+      text:["A chair that sends moving images to the sitter through their back. A camera drives a grid of 400 solenoids in the backrest, reviving the sensory substitution work of Paul Bach-y-Rita.",
+            "The first model was made with Peter Marigold. The working chair was used in a street experiment: can people see with their backs?"],
+      facts:[["Studio","Beta Tank"],["With","Peter Marigold"]],
+      img:[["sensory-1",1600,1209,"Model, with Peter Marigold"],["sensory-4",1600,1070,"Working chair"]] },
+    { id:"eyecandy", title:"Eye Candy", year:"2008", kind:"objects", label:"Sensory substitution",
+      text:["A lollipop fitted with electrodes that would send images to the brain through the tongue.",
+            "It was sold in flavours by a spoof company, Eye Candy Can, to test whether demand could pull a technology into production. Orders came in."],
+      facts:[["Studio","Beta Tank"],["Collection","MoMA, New York"]],
+      img:[["sensory-2",1600,1200],["sensory-3",760,502]] },
+    { id:"prison", title:"Beta Prison", year:"2008–", kind:"research", label:"Research",
+      text:["Prisons are an ancient and inefficient way of dealing with crime. Beta Prison is a moving building that responds to each prisoner’s progress, designed for rehabilitation."],
+      facts:[["Status","Ongoing research"]],
+      img:[["prison-1",767,432,"Render"],["prison-2",640,480,"Render"]] },
+    { id:"usb", title:"USB Stone", year:"", kind:"objects", label:"Beta Tank",
+      text:[], facts:[["Studio","Beta Tank"]] }
+  ];
+
+  // year, title, venue, work id
+  const EXHIBITIONS = [
+    ["2023","I Love My Body","Material, Zurich","ilmb"],
+    ["2019","Dr. Hauschka commission","Nomad, Palazzo Van Axel, Venice","hauschka"],
+    ["","Pyramid Chair","Latvian National Museum of Art, Riga","galila"],
+    ["","Taxing Art","Boghossian Foundation, Brussels","taxingart"],
+    ["2013","Waste Not Want It","Bloomberg, London","greed"],
+    ["2013","Light Catcher","Wallpaper* Handmade, Milan","lightcatcher"],
+    ["","Invisible Design","Spazio Logotel, Milan",""],
+    ["2014","Homemaker RCA06","Vivienne Westwood, Milan","homemaker"],
+    ["2012","Tax Bench, Digital Crystal","Design Museum, London","taxbench"],
+    ["2012","Tax Bench, Swarovski Crystal Palace","Design Miami/Basel","taxbench"],
+    ["","Scaffolding Brut","Cheongju International Craft Biennale, Korea","scaffolding"],
+    ["2011","Scaffolding Brut","Victoria and Albert Museum, London","scaffolding"],
+    ["","Solo show","Gestalten Space, Berlin","taxingart"],
+    ["2011","B-side Table, Unison","Dilmos, Milan","bside"],
+    ["2010","Thoughts in Objects, solo show","DMY Design Gallery, Berlin","galila"],
+    ["2010","W Hotel","Tribeca Film Festival, Doha","taxingart"],
+    ["2010","Taxing Art","W Hotel, Barcelona","taxingart"],
+    ["2010","Perception Project","Fendi, Milan","perception"],
+    ["","13,798 Grams of Design","Milan",""],
+    ["","Seeing Myself See","Wellcome Trust, London","mindchair"],
+    ["","Eye Candy","Ars Electronica, Linz","eyecandy"],
+    ["","International Design Biennial","Saint-Étienne",""],
+    ["2010","Designer of the Future Award","Design Miami/Basel","taxingart"],
+    ["2008","Art Parade","Jeffrey Deitch, New York","eyecandy"],
+    ["2008","Design and the Elastic Mind","MoMA, New York","eyecandy"]
+  ];
+  EXHIBITIONS.sort((a,b) => (b[0]?+b[0]:0) - (a[0]?+a[0]:0));
+  const ALSO = { mindchair:[["2008","Design and the Elastic Mind","MoMA, New York"],["2010","Thoughts in Objects, solo show","DMY Design Gallery, Berlin"]] };
+
+  // year, publication, title, url, work id
+  const PRESS = [
+    ["2012","Haute Residence","A Decade of Decadence: Eyal Burstein’s ‘Beta’","https://www.hauteresidence.com/a-decade-of-decadence-eyal-bursteins-beta-celebrates-10-years-of-swarovski-project/","taxbench"],
+    ["2008","Trend Hunter","The Mind Chair Projects Into Your Head","https://www.trendhunter.com/trends/mind-chair-ii","mindchair"],
+    ["2008","Trend Hunter","Mind Chair","https://www.trendhunter.com/trends/mind-chair-thought-changing-chair","mindchair"],
+    ["2008","Cool Hunting","Mind Chair by Beta Tank","https://coolhunting.com/design/mind-chair-by-b/","mindchair"],
+    ["2008","Gizmodo","Mind Chair Now in Wood, Working Model","https://gizmodo.com/mind-chair-now-in-wood-working-model-5016683","mindchair"],
+    ["","Make","Chair transmits images via touch","https://makezine.com/article/home/furniture/chair-transmits-images-vi","mindchair"],
+    ["2023","ASA Culture Section","Taxing and the Boundaries of Art, Nathalie Heinich","https://asaculturesection.org/2023/07/31/taxing-and-the-boundaries-of-art-nathalie-heinich/","taxingart"],
+    ["2014","Berlin Art Link","Studio visit: Eyal Burstein","https://berlinartlink.com/?p=66610",""],
+    ["2014","Pinkblog","Fuorisalone 2014: Vivienne Westwood hosts Homemaker","https://www.pinkblog.it/2014/04/08/fuorisalone-2014-vivienne-westwood-ospita-homemaker-series-by-eyal-burstein-per-1882-ltd","homemaker"],
+    ["2014","Freunde von Freunden","Interview: Eyal Burstein","https://www.freundevonfreunden.com/design/eyal-burstein/",""],
+    ["","Pamono","Designer profile and works for sale","https://www.pamono.com/designers/eyal-burstein",""],
+    ["2012","Luxatic","Furniture inspired by Swarovski crystals","https://luxatic.com/furniture-inspired-from-swarovski-crystals-by-eyal-burstein","taxbench"],
+    ["2011","Dezeen","Scaffolding Brut by Beta Tank","https://www.dezeen.com/tag/beta-tank/","scaffolding"],
+    ["2011","Protein","Scaffolding Brut","https://www.protein.xyz/scaffolding-brut/","scaffolding"],
+    ["2011","Metalocus","Taxing Art. When Objects Travel (Gestalten TV)","https://www.metalocus.es/en/news/taxing-art-when-objects-travel","taxingart"],
+    ["2011","The Forward / Haaretz","Customs Officials as Curators","https://forward.com/schmooze/138628/customs-officials-as-curators/","taxingart"],
+    ["","Yatzer","Taxing Art and the B-side Table","https://yatzer.com/node/1870","bside"],
+    ["2010","Dezeen","Taxing Art by Beta Tank","https://www.dezeen.com/?p=105715","galila"],
+    ["2010","Detnk","Galila Gelb chair by Beta Tank","https://detnk.com/node/8916.html","galila"],
+    ["2010","Domus","Taxing Art. Creativity in the Internet era","https://www.domusweb.it/en/design/2010/07/10/taxing-art-creativity-in-the-internet-era.html","taxingart"],
+    ["2010","Trend Hunter","Beta Tank T228/89","https://www.trendhunter.com/trends/beta-tank-t228-89","taxingart"],
+    ["2008","Dezeen","Mind Chair by Beta Tank","https://www.dezeen.com/?p=13863","mindchair"],
+    ["2008","Dezeen","Mind Chair by Peter Marigold and Beta Tank","https://www.dezeen.com/?p=9283","mindchair"]
+  ];
+  PRESS.sort((a,b) => (b[0]?+b[0]:0) - (a[0]?+a[0]:0));
+  const BOOKS = [
+    ["2013","Dit is design?","Jeroen Junte, Terra Lannoo",""],
+    ["2011","Taxing Art: When Objects Travel","Eyal Burstein, Gestalten","taxingart"],
+    ["2009","Colour Mania","Viction:ary, Hong Kong",""],
+    ["2008","Design and the Elastic Mind","Paola Antonelli, The Museum of Modern Art, New York","eyecandy"],
+    ["2008","crEATe: Eating, Design and Future Food","Gestalten, Berlin",""]
+  ];
+
+  const ORDER = ["sphere", "rtp", "secondbrain", "ilmb", "digitalchairs", "cozy", "hauschka", "concretebench", "toddler", "homemaker", "greed", "lightcatcher", "flatpack", "hypoxy", "security", "taxbench", "bubble", "scaffolding", "bside", "taxingart", "galila", "perception", "mindchair", "eyecandy", "prison", "usb"];
+  WORKS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+  const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
+  const list = document.getElementById("works");
+  const esc = t => t;
+
+  function openWork(id, scroll){
+    const li = document.getElementById("work-" + id); if (!li) return;
+    if (li.hidden) document.querySelector('.filter button[data-kind="all"]').click();
+    list.querySelectorAll(".work.open").forEach(o => { if (o !== li) { o.classList.remove("open"); o.querySelector(".head").setAttribute("aria-expanded","false"); } });
+    li.classList.add("open"); li.querySelector(".head").setAttribute("aria-expanded","true");
+    if (scroll) { const y = li.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight; window.scrollTo({top:y, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); li.querySelector(".head").focus({preventScroll:true}); }
+  }
+
+  list.innerHTML = "";
+  WORKS.forEach(w => {
+    const li = document.createElement("li");
+    li.className = "work"; li.id = "work-" + w.id; li.dataset.kind = w.kind;
+    const ex = EXHIBITIONS.filter(e => e[3] === w.id).map(e => [e[0], e[1], e[2]]).concat(ALSO[w.id] || []);
+    const pr = PRESS.filter(p => p[4] === w.id);
+    const facts = w.facts.slice();
+    if (ex.length) facts.push(["Shown", "<ul>" + ex.map(e => `<li>${e[2]}${e[0] ? ", " + e[0] : ""}</li>`).join("") + "</ul>"]);
+    if (pr.length) facts.push(["Press", "<ul>" + pr.map(p => `<li><a href="${p[3]}" target="_blank" rel="noopener">${p[1]}</a>${p[0] ? ", " + p[0] : ""}</li>`).join("") + "</ul>"]);
+    const gal = (w.img || []).length ? `<div class="gal" tabindex="0" role="group" aria-label="Images of ${w.title}">` + w.img.map(m =>
+      `<figure><img src="images/${m[0]}.jpg" width="${m[1]}" height="${m[2]}" loading="lazy" alt="${w.title}${m[3] ? ", " + m[3].toLowerCase() : ""}">${m[3] ? `<figcaption>${m[3]}</figcaption>` : ""}</figure>`).join("") + "</div>" : "";
+    li.innerHTML =
+      `<h2><button type="button" class="head" aria-expanded="false" aria-controls="b-${w.id}">
+         <span class="title">${w.title}</span>
+         <span class="meta">${w.year ? `<b>${w.year}</b>` : ""}${w.label}</span>
+       </button></h2>
+       <div class="body" id="b-${w.id}">
+         ${gal}
+         <div>${w.text.map(t => `<p>${t}</p>`).join("")}</div>
+         <dl class="facts">${facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>
+       </div>`;
+    li.querySelector(".head").addEventListener("click", () => {
+      if (li.classList.contains("open")) { li.classList.remove("open"); li.querySelector(".head").setAttribute("aria-expanded","false"); }
+      else openWork(w.id, false);
+    });
+    list.appendChild(li);
+  });
+
+  const wlink = id => id && byId[id] ? `<button type="button" class="linkbtn" data-go="${id}">${byId[id].title}</button>` : "";
+  document.getElementById("exRows").innerHTML = EXHIBITIONS.map(e =>
+    `<li><span class="y">${e[0] || "—"}</span><span>${e[1]}</span><span class="v">${e[2]}</span><span class="w">${wlink(e[3])}</span></li>`).join("");
+  document.getElementById("prRows").innerHTML = PRESS.map(p =>
+    `<li><span class="y">${p[0] || "—"}</span><span><a href="${p[3]}" target="_blank" rel="noopener">${p[2]}</a></span><span class="v">${p[1]}</span><span class="w">${wlink(p[4])}</span></li>`).join("");
+  document.getElementById("bkRows").innerHTML = BOOKS.map(b =>
+    `<li><span class="y">${b[0]}</span><span>${b[1]}</span><span class="v">${b[2]}</span><span class="w">${wlink(b[3])}</span></li>`).join("");
+
+  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) openWork(b.dataset.go, true); });
+
+  document.querySelectorAll(".filter button").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".filter button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      const k = b.dataset.kind;
+      list.querySelectorAll(".work").forEach(li => { li.hidden = !(k === "all" || li.dataset.kind === k); });
+    });
+  });
+</script>
+
+
+
+</body></html>
