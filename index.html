@@ -44,6 +44,27 @@
   .skip{position:absolute;left:-999px}
   .skip:focus{left:var(--pad);top:8px;background:var(--paper);padding:8px;z-index:20}
 
+  /* project rail, sits in the header */
+  .rail{display:flex;align-self:center;margin:-8px auto -8px clamp(16px,3vw,40px);border:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
+  .rail.on{opacity:1;visibility:visible}
+  .top .name{white-space:nowrap}
+  .rail button{height:36px;min-width:40px;display:flex;align-items:center;justify-content:center;gap:10px;border-left:1px solid var(--line);font-size:var(--t-small)}
+  .rail button:first-child{border-left:0}
+  .rail svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.25;flex:0 0 auto}
+  .rail button:hover svg,.rail button:focus-visible svg{stroke:var(--accent)}
+  .rail button:focus-visible{outline-offset:-4px}
+  .rail button[disabled]{color:var(--line);cursor:default}
+  .rail button[disabled]:hover svg{stroke:currentColor}
+  .rail.solo #railPrev,.rail.solo #railNext{display:none}
+  .rail.solo button{border-left:0}
+  .rail .nx{padding:0 14px;max-width:300px}
+  .rail .nx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rail .nx i{font-style:normal;color:var(--mute);margin-right:8px}
+  @media (max-width:1040px){.rail .nx span{display:none}.rail .nx{padding:0}}
+  @media (max-width:760px){.rail{margin:-4px 0 -4px auto}.rail .nx span{display:block;max-width:calc(100vw - 284px)}.rail .nx{padding:0 12px}}
+  @media (max-width:380px){.rail .nx span{display:none}.rail .nx{padding:0}}
+  @media (prefers-reduced-motion:reduce){.rail{transition:none}}
+
   /* header */
   .top{position:sticky;top:0;z-index:10;background:var(--paper);display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:calc(var(--u)*2.5) var(--pad);border-bottom:1px solid var(--line)}
   .top .name{text-decoration:none;font-weight:500}
@@ -148,6 +169,11 @@
 
 <header class="top">
   <a class="name" href="#top" id="top">Eyal Burstein</a>
+  <div class="rail" id="rail" role="navigation" aria-label="Move between projects">
+    <button type="button" id="railPrev" aria-label="Previous project" disabled=""><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg></button>
+    <button type="button" id="railTop" aria-label="Back to top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg></button>
+    <button type="button" id="railNext" class="nx"><span><i>Next</i><b id="railName" style="font-weight:400">Untitled Sphere 01</b></span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button>
+  </div>
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="#exhibitions">Exhibitions</a>
@@ -752,6 +778,18 @@
     `<li><span class="y">${b[0]}</span><span>${b[1]}</span><span class="v">${b[2]}</span><span class="w">${wlink(b[3])}</span></li>`).join("");
 
   document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) openWork(b.dataset.go, true); });
+
+  /* project rail: previous, top, next */
+  const rail = document.getElementById("rail"), rPrev = document.getElementById("railPrev"), rNext = document.getElementById("railNext"), rName = document.getElementById("railName");
+  const shown = () => [...list.querySelectorAll(".work")].filter(l => !l.hidden);
+  const here = () => { const v = shown(), o = list.querySelector(".work.open"); if (o && !o.hidden) return v.indexOf(o); const h = document.querySelector(".top").offsetHeight; let i = -1; v.forEach((l, k) => { if (l.getBoundingClientRect().top <= h + 4) i = k; }); return i; };
+  const railSync = () => { const v = shown(), i = here(), n = v[i + 1]; rPrev.disabled = i <= 0; rNext.disabled = !n; rName.textContent = n ? n.querySelector(".title").textContent : "End"; rail.classList.toggle("on", scrollY > 240 || !!list.querySelector(".work.open")); rail.classList.toggle("solo", document.getElementById("work").getBoundingClientRect().bottom < innerHeight * 0.5); };
+  rPrev.addEventListener("click", () => { const v = shown(), i = here(); if (i > 0) { openWork(v[i - 1].id.slice(5), true); railSync(); } });
+  rNext.addEventListener("click", () => { const v = shown(), n = v[here() + 1]; if (n) { openWork(n.id.slice(5), true); railSync(); } });
+  document.getElementById("railTop").addEventListener("click", () => window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}));
+  let railTick = 0; addEventListener("scroll", () => { if (!railTick) railTick = requestAnimationFrame(() => { railTick = 0; railSync(); }); }, {passive:true});
+  document.addEventListener("click", () => setTimeout(railSync, 0));
+  railSync();
   const setTopH = () => document.documentElement.style.setProperty("--top-h", (document.querySelector(".top").offsetHeight - 1) + "px");
   setTopH(); addEventListener("resize", setTopH);
 
