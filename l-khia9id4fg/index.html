@@ -274,7 +274,7 @@ en: {
   d7: "Full length, back", d7_s: "", d8: "A natural smile", d8_s: "Face or waist up.",
   p_add: "Add photo", p_busy: "Uploading…", p_done: "Uploaded", p_err: "Not uploaded.", p_retry: "Try again", p_replace: "Replace", p_remove: "Remove",
   p_big: "This file is too large to upload here. Put it in the album link at the end of this step.",
-  p_wait: "Waiting its turn…", p_keepold: "Keep the old photo",
+  retry_all: "Send the {n} that failed again", p_wait: "Waiting its turn…", p_keepold: "Keep the old photo",
   p_sure: "Remove this photo?", p_sure_yes: "Yes, remove", p_sure_no: "Keep it",
   album: "Or paste a link to an album", album_h: "If a photo won't upload, put the originals in a shared album (iCloud, Google Photos, Dropbox) and paste the link here.",
   blocked_h: "Before you can send:", p_type: "That isn’t a photo. Choose a JPEG, PNG or HEIC file.",
@@ -397,7 +397,7 @@ de: {
   d7: "Ganzkörper von hinten", d7_s: "", d8: "Ein natürliches Lächeln", d8_s: "Gesicht oder bis zur Taille.",
   p_add: "Foto hinzufügen", p_busy: "Wird hochgeladen …", p_done: "Hochgeladen", p_err: "Nicht hochgeladen.", p_retry: "Noch einmal", p_replace: "Ersetzen", p_remove: "Entfernen",
   p_big: "Diese Datei ist zu groß für den Upload hier. Nimm dafür den Album-Link am Ende dieses Schritts.",
-  p_wait: "Wartet …", p_keepold: "Altes Foto behalten",
+  retry_all: "Die {n} fehlgeschlagenen noch einmal senden", p_wait: "Wartet …", p_keepold: "Altes Foto behalten",
   p_sure: "Dieses Foto entfernen?", p_sure_yes: "Ja, entfernen", p_sure_no: "Behalten",
   album: "Oder einen Link zu einem Album einfügen", album_h: "Wenn ein Foto nicht hochlädt: Leg die Originale in ein geteiltes Album (iCloud, Google Fotos, Dropbox) und füg den Link hier ein.",
   blocked_h: "Bevor du senden kannst:", p_type: "Das ist kein Foto. Wähl eine JPEG-, PNG- oder HEIC-Datei.",
@@ -722,6 +722,19 @@ function pick(id, file) {
       .catch(function () { var th = live[id] && live[id].thumb; live[id] = { status: 'error', file: file, name: file.name, thumb: th, msg: t('p_err') }; paint(id); });
   });
 }
+function failedSlots() {
+  return Object.keys(live).filter(function (k) { return live[k].status === 'error' && live[k].file; });
+}
+function retryFailed() {
+  failedSlots().forEach(function (id) { pick(id, live[id].file); });
+}
+function retryBar() {
+  var n = failedSlots().length, el = document.getElementById('retryall');
+  if (!el) return;
+  el.textContent = '';
+  el.hidden = n === 0;
+  if (n) el.appendChild(h('button', { type: 'button', class: 'quiet', text: t('retry_all', { n: n }), onclick: retryFailed }));
+}
 function flush() {
   var jobs = S.rm.slice();
   return Promise.all(jobs.map(function (j) {
@@ -748,6 +761,7 @@ function paint(id) {
     if (mark) { var back = li.querySelector('[data-act="' + mark + '"]') || li.querySelector('input[type=file]'); if (back) try { back.focus({ preventScroll: true }); } catch (e) {} }
   }
   var st = document.getElementById('upstate'); if (st) upState(st);
+  retryBar();
   var send = document.getElementById('sendbtn'); if (send) bar();
 }
 function fillSlot(li, id) {
@@ -959,11 +973,12 @@ var V = {
     return h('div', { class: 'screen' }, head(t('dig_t'), t('dig_i')),
       h('details', { style: 'margin:0 0 32px' }, h('summary', null, h('span', { text: t('how_h') }), h('span', { html: ICON.plus, style: 'display:flex' })),
         h('div', { class: 'in' }, list('ul', ['how_1', 'how_2', 'how_3', 'how_4', 'how_5', 'how_6', 'how_7']))),
+      h('div', { id: 'retryall', style: 'margin:0 0 24px', hidden: true }),
       h('ul', { class: 'grid' }, DIGI.map(function (d) { return slot(d[0]); })),
       txt('album', { area: false, optional: true, label: t('album'), hint: t('album_h'), type: 'url', mode: 'url', max: 300 }));
   },
   best: function () {
-    var el = h('div', { class: 'screen' }, head(t('best_t'), t('best_i')), h('ul', { class: 'grid', id: 'best' }),
+    var el = h('div', { class: 'screen' }, head(t('best_t'), t('best_i')), h('div', { id: 'retryall', style: 'margin:0 0 24px', hidden: true }), h('ul', { class: 'grid', id: 'best' }),
       txt('credits', { area: true }), h('div', { class: 'checks' }, tick('rights', t('rights'), { hint: t('rights_h') })));
     setTimeout(drawBest, 0);
     return el;
@@ -1072,7 +1087,7 @@ function render(moved) {
   app.textContent = '';
   app.appendChild(top());
   app.appendChild(h('main', null, h('div', { class: 'col narrow' }, V[SCREENS[S.i]]())));
-  bar(); sync();
+  bar(); sync(); retryBar();
   Array.prototype.forEach.call(app.querySelectorAll('textarea'), grow);
   if (moved) { window.scrollTo(0, 0); var h1 = app.querySelector('h1'); if (h1) try { h1.focus({ preventScroll: true }); } catch (e) {} }
 }
