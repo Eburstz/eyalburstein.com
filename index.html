@@ -99,6 +99,34 @@
   .work.open .meta b{display:block;margin-right:0}
   .work.open .title::after{content:"";display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--accent);margin-left:.14em;vertical-align:baseline}
   @media (max-width:1180px){.work:not(.open) .meta .lab{display:none}.work:not(.open) .meta b{margin-right:0}}
+  /* reading view: only the open project, with the index beside it (wide) or one step back (narrow) */
+  .side{display:none;font-size:var(--t-small)}
+  .reading .work:not(.open){display:none}
+  .reading .side{display:block}
+  .side button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:2.5px 0;text-align:left;line-height:1.28;color:var(--mute)}
+  .side button span{font-variant-numeric:tabular-nums;font-size:.86em;opacity:.75}
+  .side button:hover{color:var(--ink)}
+  .side button[aria-current="true"]{color:var(--ink)}
+  .side button[aria-current="true"] b::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--accent);margin-left:.45em;vertical-align:.08em}
+  .side button b{font-weight:400}
+  .side .all{color:var(--ink);justify-content:flex-start;gap:8px}
+  .side .all svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.25;align-self:center}
+  .side button[hidden]{display:none}
+  @media (min-width:900px){
+    .reading .split{display:grid;grid-template-columns:minmax(200px,17vw) minmax(0,1fr);gap:0 clamp(28px,4vw,64px);margin:0 var(--pad);align-items:start}
+    .reading .works{margin:0;columns:1}
+    .reading .side{position:sticky;top:var(--top-h,66px);max-height:calc(100vh - var(--top-h,66px));overflow-y:auto;scrollbar-width:none;border-top:1px solid var(--line);padding:10px 0 16px}
+    .reading .side::-webkit-scrollbar{display:none}
+    .side .all{padding-bottom:9px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+    .reading .gal{margin-left:0;padding-left:0}
+    .reading .gal figure{scroll-margin-left:0}
+  }
+  @media (max-width:899px){
+    .reading .side{margin:0 var(--pad);border-top:1px solid var(--line)}
+    .side [data-go]{display:none}
+    .side .all{padding:12px 0;min-height:44px;align-items:center}
+    .reading .works{border-top:0}
+  }
   /*b*/.body{display:none;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(24px,6vw,96px);padding:calc(var(--u)*1) 0 calc(var(--u)*7)}
   .work.open .body{display:grid}
   .body p{max-width:54ch}
@@ -193,7 +221,9 @@
         <button type="button" data-kind="graphics" data-label="Graphics" aria-pressed="false"><span>Graphics</span></button>
       </div>
     </div>
-    <ul class="works" id="works"><li class="work" id="work-sphere" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-sphere">
+    <div class="split">
+      <nav class="side" id="side" aria-label="All projects"><button type="button" class="all" data-close=""><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6 2L1 7l5 5"></path></svg>All projects</button><button type="button" data-go="sphere" data-kind="art"><b>Untitled Sphere 01</b><span>2025</span></button><button type="button" data-go="tilemint" data-kind="systems"><b>Tile Mint</b><span>2026</span></button><button type="button" data-go="ilmb" data-kind="art"><b>I Love My Body</b><span>2023</span></button><button type="button" data-go="flyers" data-kind="graphics"><b>Flyers for Material</b><span>2024</span></button><button type="button" data-go="nftdix" data-kind="art"><b>NFT DIX</b><span>2021</span></button><button type="button" data-go="rtp" data-kind="objects"><b>Right to Print</b><span>2019</span></button><button type="button" data-go="cozy" data-kind="research"><b>Seeking Cozy</b><span>2019</span></button><button type="button" data-go="hauschka" data-kind="art"><b>Dr. Hauschka</b><span>2019</span></button><button type="button" data-go="concretebench" data-kind="objects"><b>Concrete Bench</b><span>2019</span></button><button type="button" data-go="toddler" data-kind="objects"><b>Toddler Bike</b><span>2014</span></button><button type="button" data-go="homemaker" data-kind="objects"><b>Homemaker RCA06</b><span>2014</span></button><button type="button" data-go="greed" data-kind="objects"><b>Greed Table</b><span>2013</span></button><button type="button" data-go="lightcatcher" data-kind="objects"><b>Light Catcher</b><span>2013</span></button><button type="button" data-go="stems" data-kind="objects"><b>Stems</b><span>2013</span></button><button type="button" data-go="holidays" data-kind="art"><b>Home for the Holidays</b><span></span></button><button type="button" data-go="flatpack" data-kind="objects"><b>Flat-pack Lamp</b><span>2013</span></button><button type="button" data-go="hypoxy" data-kind="objects"><b>Hypoxy</b><span>2013</span></button><button type="button" data-go="security" data-kind="objects"><b>Security Table</b><span>2012</span></button><button type="button" data-go="taxbench" data-kind="objects"><b>Tax Bench</b><span>2012</span></button><button type="button" data-go="bubble" data-kind="systems"><b>Bubble Screen</b><span>2006</span></button><button type="button" data-go="scaffolding" data-kind="objects"><b>Scaffolding Brut</b><span>2011</span></button><button type="button" data-go="bside" data-kind="objects"><b>B-side Table</b><span>2011</span></button><button type="button" data-go="taxingart" data-kind="objects"><b>Taxing Art</b><span>2010</span></button><button type="button" data-go="galila" data-kind="objects"><b>Galila Chair</b><span>2010</span></button><button type="button" data-go="perception" data-kind="art"><b>Perception Project</b><span>2010</span></button><button type="button" data-go="mindchair" data-kind="objects"><b>Mind Chair</b><span>2008</span></button><button type="button" data-go="eyecandy" data-kind="objects"><b>Eye Candy</b><span>2008</span></button><button type="button" data-go="prison" data-kind="research"><b>Beta Prison</b><span>2008</span></button><button type="button" data-go="usb" data-kind="objects"><b>USB Stone</b><span></span></button><button type="button" data-go="progress" data-kind="objects"><b>Progress Bar</b><span>2006</span></button><button type="button" data-go="holddoor" data-kind="art"><b>Hold the Door</b><span>2001</span></button></nav>
+      <ul class="works" id="works"><li class="work" id="work-sphere" data-kind="art"><h2><button type="button" class="head" aria-expanded="false" aria-controls="b-sphere">
          <span class="title">Untitled Sphere 01</span>
          <span class="meta"><b>2025–2026, in progress</b><span class="lab">Installation</span></span>
        </button></h2>
@@ -504,6 +534,7 @@
          <dl class="facts"><div><dt>Medium</dt><dd>Photo essay, nine photographs</dd></div></dl>
          <div class="step"><button type="button" data-step="next"><i>Next</i><b></b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5"></path></svg></button><div><button type="button" data-step="prev"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg><i>Previous</i><b></b></button><button type="button" data-step="top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12M7 13V4M3 8l4-4 4 4"></path></svg><i>Top</i></button></div></div>
        </div></li></ul>
+    </div>
   </section>
 
 
@@ -795,7 +826,9 @@
     if (li.hidden) document.querySelector('.filter button[data-kind="all"]').click();
     list.querySelectorAll(".work.open").forEach(o => { if (o !== li) { o.classList.remove("open"); o.querySelector(".head").setAttribute("aria-expanded","false"); } });
     li.classList.add("open"); li.querySelector(".head").setAttribute("aria-expanded","true");
-    const y = li.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight;
+    document.getElementById("work").classList.add("reading");
+    const anchor = matchMedia("(min-width:900px)").matches ? li : document.getElementById("side");
+    const y = anchor.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight;
     window.scrollTo({top:y, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
     if (scroll) li.querySelector(".head").focus({preventScroll:true});
   }
@@ -840,6 +873,16 @@
 
   document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) openWork(b.dataset.go, true); });
 
+  /* side index, shown beside an open project on wide screens */
+  const side = document.getElementById("side"), workSec = document.getElementById("work");
+  side.innerHTML = `<button type="button" class="all" data-close><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1M6 2L1 7l5 5"/></svg>All projects</button>` +
+    WORKS.map(w => `<button type="button" data-go="${w.id}" data-kind="${w.kind}"><b>${w.title}</b><span>${(w.year.match(/\d{4}/) || [""])[0]}</span></button>`).join("");
+  const closeAll = () => list.querySelectorAll(".work.open").forEach(o => { o.classList.remove("open"); o.querySelector(".head").setAttribute("aria-expanded","false"); });
+  const sideSync = () => { const o = list.querySelector(".work.open"); workSec.classList.toggle("reading", !!o);
+    side.querySelectorAll("[data-go]").forEach(b => { const li = document.getElementById("work-" + b.dataset.go); b.hidden = li.hidden; if (o && li === o) { b.setAttribute("aria-current","true"); if (b.offsetParent && (b.offsetTop < side.scrollTop || b.offsetTop > side.scrollTop + side.clientHeight - 30)) side.scrollTop = b.offsetTop - 80; } else b.removeAttribute("aria-current"); }); };
+  side.querySelector("[data-close]").addEventListener("click", () => { const o = list.querySelector(".work.open"); closeAll(); sideSync(); if (o) { o.querySelector(".head").focus({preventScroll:true}); window.scrollTo({top: Math.max(0, workSec.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight), behavior:"auto"}); } });
+  document.addEventListener("click", () => setTimeout(sideSync, 0));
+
   /* previous / next / top inside each open project */
   const shown = () => [...list.querySelectorAll(".work")].filter(l => !l.hidden);
   const stepSync = () => { const v = shown(); list.querySelectorAll(".work.open").forEach(li => { const i = v.indexOf(li), n = v[i + 1], pv = v[i - 1];
@@ -856,7 +899,7 @@
     b.addEventListener("click", () => {
       document.querySelectorAll(".filter button").forEach(x => x.setAttribute("aria-pressed", x === b));
       const k = b.dataset.kind;
-      list.querySelectorAll(".work").forEach(li => { li.hidden = !(k === "all" || li.dataset.kind === k); });
+      list.querySelectorAll(".work").forEach(li => { li.hidden = !(k === "all" || li.dataset.kind === k); if (li.hidden && li.classList.contains("open")) { li.classList.remove("open"); li.querySelector(".head").setAttribute("aria-expanded","false"); } });
       count();
     });
   });
