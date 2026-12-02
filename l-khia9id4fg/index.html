@@ -117,11 +117,6 @@ textarea{font-size:var(--t3);line-height:1.38;resize:none;overflow:hidden;min-he
 .quiet{appearance:none;background:none;border:1px solid var(--line);border-radius:0;cursor:pointer;font:inherit;font-size:var(--t2);font-weight:500;color:var(--ink);min-height:56px;padding:0 var(--s5);display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);width:100%}
 @supports (text-box:trim-both cap alphabetic){.btn,.quiet,.back{text-box:trim-both cap alphabetic}}
 
-/* language screen */
-.first h1{font-size:clamp(2.5625rem,1.9rem + 3.2vw,3.5rem);line-height:1.07;margin-bottom:var(--s6)}
-.first p{margin-bottom:var(--s1);text-wrap:balance}
-.langrows{margin-top:var(--s6);border-top:1px solid var(--hair)}
-.langrow{appearance:none;background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0;width:100%;text-align:left;cursor:pointer;color:var(--ink);font-family:var(--serif);font-weight:300;font-size:var(--t4);line-height:1.26;min-height:72px;padding:0;display:block}
 
 /* photos */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s4);margin:0 0 var(--s6);padding:0;list-style:none}
@@ -199,7 +194,6 @@ details .in{padding:0 0 var(--s4)}
 <div id="app"><noscript><div class="col" style="padding-top:48px"><h1>Louis Grzimek</h1><p>This page needs JavaScript to work. Turn it on in your browser, or tell Eyal and he will send the questions another way.</p><p lang="de">Diese Seite braucht JavaScript. Schalte es im Browser ein, oder sag Eyal Bescheid, dann schickt er dir die Fragen anders.</p></div></noscript></div>
 <script>var T = {
 en: {
-  lang_q: "Which language would you like?",
   step: "{n} of {m}", step_aria: "Step {n} of {m}",
   next: "Next", back: "Back", start: "Start", optional: "optional",
   no: "No", yes: "Yes", none: "None", cm: "cm", change: "Change", add: "Add",
@@ -323,7 +317,6 @@ en: {
   again: "Forgot something? Go back, change it and send again.", again_b: "Back to my answers"
 },
 de: {
-  lang_q: "In welcher Sprache möchtest du antworten?",
   step: "{n} von {m}", step_aria: "Schritt {n} von {m}",
   next: "Weiter", back: "Zurück", start: "Starten", optional: "freiwillig",
   no: "Nein", yes: "Ja", none: "Keine", cm: "cm", change: "Ändern", add: "Ergänzen",
