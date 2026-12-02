@@ -637,24 +637,11 @@ function yn(key, o) { return choice(key, [['no', t('no')], ['yes', t('yes')]], o
 function list(tag, keys) { return h(tag, { class: 'plain' }, keys.map(function (k) { return h('li', { text: typeof k === 'string' ? t(k) : k[0] }); })); }
 
 /* ---------- uploads ---------- */
-function postUp(body, onProgress) {
-  body.key = KEY; body.sid = S.sid;
-  return new Promise(function (res, rej) {
-    var x = new XMLHttpRequest();
-    x.open('POST', ENDPOINT, true);
-    x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
-    x.timeout = 600000;
-    if (x.upload && onProgress) x.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded / e.total); };
-    x.onload = function () {
-      var j = null;
-      try { j = JSON.parse(x.responseText); } catch (e) {}
-      if (x.status >= 200 && x.status < 300 && j && j.ok) res(j); else rej(new Error((j && j.error) || ('http ' + x.status)));
-    };
-    x.onerror = function () { rej(new Error('network')); };
-    x.ontimeout = function () { rej(new Error('timeout')); };
-    x.onabort = function () { rej(new Error('abort')); };
-    x.send(JSON.stringify(body));
-  });
+/* Photos go by fetch, not XMLHttpRequest: attaching an upload-progress
+   listener makes the request non-simple, which triggers a CORS preflight that
+   Apps Script does not answer, and the photo never leaves the page. */
+function postUp(body) {
+  return post(body, 600000);
 }
 function post(body, ms) {
   body.key = KEY; body.sid = S.sid;
@@ -718,13 +705,12 @@ function pick(id, file) {
   live[id] = { status: 'queued', file: file, name: file.name }; paint(id);
   queue = queue.then(function () {
     if (!live[id] || live[id].file !== file) return;
-    live[id].status = 'busy'; live[id].pct = 0; paint(id);
+    live[id].status = 'busy'; paint(id);
     var sending = null;
     return thumbOf(file).then(function (th) { if (live[id]) { live[id].thumb = th; paint(id); } return shrink(file); })
       .then(function (s) { sending = s; sending.name = fname(id, s.type); return b64(s.file); })
       .then(function (data) {
-        return postUp({ op: 'photo', slot: id, name: sending.name, type: sending.type, size: sending.file.size, data: data },
-          function (p) { if (live[id] && live[id].status === 'busy') { live[id].pct = p; paint(id); } });
+        return postUp({ op: 'photo', slot: id, name: sending.name, type: sending.type, size: sending.file.size, data: data });
       })
       .then(function (r) {
         var old = S.p[id], th = live[id] && live[id].thumb;
@@ -783,7 +769,7 @@ function fillSlot(li, id) {
   frame.appendChild(input);
   var cap = h('div', { class: 'cap' }, h('b', { text: m.title }), m.kind ? h('span', { text: m.sub || '\u00a0' }) : null);
   if (lv && lv.status === 'queued') cap.appendChild(h('span', { text: t('p_wait') }));
-  else if (lv && lv.status === 'busy') cap.appendChild(h('span', { role: 'status', text: t('p_busy') + (lv.pct ? ' ' + Math.round(lv.pct * 100) + '%' : '') }));
+  else if (lv && lv.status === 'busy') cap.appendChild(h('span', { role: 'status', text: t('p_busy') }));
   else if (lv && lv.status === 'error') {
     cap.appendChild(h('span', { class: 'err', role: 'alert', text: lv.msg }));
     cap.appendChild(h('div', { class: 'tools' },
