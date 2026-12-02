@@ -103,7 +103,15 @@ textarea{font-size:var(--t3);line-height:1.38;resize:none;overflow:hidden;min-he
 .bar{position:sticky;bottom:0;background:var(--wall);border-top:1px solid var(--hair);padding:var(--s3) 0 calc(var(--s3) + env(safe-area-inset-bottom))}
 .bar .col{display:flex;align-items:center;gap:var(--s4)}
 .btn{appearance:none;border:0;border-radius:0;margin:0;cursor:pointer;font-family:var(--sans);font-size:var(--t2);font-weight:500;line-height:1;min-height:56px;padding:0 var(--s6);display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);background:var(--denim);color:var(--on-denim);flex:1 1 auto;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.btn[disabled]{opacity:.7;cursor:default}
+.btn[disabled]{background:var(--line);cursor:default}
+@media (hover:hover){
+  .btn:hover:not([disabled]){background:#27425a}
+  .quiet:hover{border-color:var(--ink)}
+  .link:hover,.tool:hover,.langs button:hover{color:var(--ink)}
+  .frame:hover{border-color:var(--line)}
+}
+.btn:active:not([disabled]){background:#243d53}
+.quiet:active{background:var(--paper)}
 .btn:focus-visible,.back:focus-visible,.link:focus-visible,.langs button:focus-visible,.frame:focus-within,summary:focus-visible,.langrow:focus-visible,.tool:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .back{appearance:none;border:0;background:none;border-radius:0;cursor:pointer;font:inherit;font-size:var(--t2);color:var(--graphite);min-height:56px;min-width:44px;padding:0 var(--s4) 0 0;flex:none}
 .quiet{appearance:none;background:none;border:1px solid var(--line);border-radius:0;cursor:pointer;font:inherit;font-size:var(--t2);font-weight:500;color:var(--ink);min-height:56px;padding:0 var(--s5);display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);width:100%}
@@ -253,7 +261,7 @@ en: {
   other: "Anything else we should know?", other_h: "For example when you’re free, or work you don’t want to do.",
 
   how_t: "Your digitals",
-  how_i: "Digitals are plain phone photos that show how you look today. Agencies also call them polaroids. You’ll take eight; together they cover every request in the agency pages we’ve read so far.",
+  how_i: "Digitals are plain phone photos that show how you look today. Agencies also call them polaroids. You’ll take eight; together they cover every request in the agency pages we’ve read so far. These rules are on the next step too, so you can check them while you shoot.",
   how_h: "How to take them",
   how_1: "Daylight, facing a window.", how_2: "A plain, light wall behind you.", how_3: "No make-up, no filters, no retouching.",
   how_4: "Fitted, plain clothes: skinny jeans and a fitted top. Heels for the full-length photos if you have them.",
@@ -265,7 +273,11 @@ en: {
   d4: "Waist up, front", d4_s: "", d5: "Full length, front", d5_s: "", d6: "Full length, side", d6_s: "Hair tied back.",
   d7: "Full length, back", d7_s: "", d8: "A natural smile", d8_s: "Face or waist up.",
   p_add: "Add photo", p_busy: "Uploading…", p_done: "Uploaded", p_err: "Not uploaded.", p_retry: "Try again", p_replace: "Replace", p_remove: "Remove",
-  p_big: "This file is too large to upload here. Send it to Eyal directly.", p_type: "That isn’t a photo. Choose a JPEG, PNG or HEIC file.",
+  p_big: "This file is too large to upload here. Put it in the album link at the end of this step.",
+  p_wait: "Waiting its turn…", p_keepold: "Keep the old photo",
+  p_sure: "Remove this photo?", p_sure_yes: "Yes, remove", p_sure_no: "Keep it",
+  album: "Or paste a link to an album", album_h: "If a photo won't upload, put the originals in a shared album (iCloud, Google Photos, Dropbox) and paste the link here.",
+  blocked_h: "Before you can send:", p_type: "That isn’t a photo. Choose a JPEG, PNG or HEIC file.",
   p_photo: "Photo {n}",
 
   best_t: "Your best photos", best_i: "For your own page: your strongest pictures from shoots, up to twelve. No shoots yet? Skip this step. The digitals are enough to start.",
@@ -367,7 +379,7 @@ de: {
   other: "Sollten wir sonst noch etwas wissen?", other_h: "Zum Beispiel, wann du Zeit hast, oder Jobs, die du nicht machen möchtest.",
 
   how_t: "Deine Digitals",
-  how_i: "Digitals sind schlichte Handyfotos, die zeigen, wie du heute aussiehst. Agenturen nennen sie auch Polas. Du machst acht. Zusammen decken sie alles ab, was die Agenturseiten verlangen, die wir bisher gelesen haben.",
+  how_i: "Digitals sind schlichte Handyfotos, die zeigen, wie du heute aussiehst. Agenturen nennen sie auch Polas. Du machst acht. Zusammen decken sie alles ab, was die Agenturseiten verlangen, die wir bisher gelesen haben. Die Regeln stehen auch im nächsten Schritt, damit du sie beim Fotografieren nachlesen kannst.",
   how_h: "So macht ihr sie",
   how_1: "Tageslicht, mit dem Gesicht zum Fenster.", how_2: "Hinter dir eine schlichte, helle Wand.", how_3: "Kein Make-up, keine Filter, keine Retusche.",
   how_4: "Schlichte, eng anliegende Kleidung: Skinny Jeans und ein enges Oberteil. Für die Ganzkörperfotos hohe Schuhe, wenn du welche hast.",
@@ -379,7 +391,11 @@ de: {
   d4: "Bis zur Taille, von vorn", d4_s: "", d5: "Ganzkörper von vorn", d5_s: "", d6: "Ganzkörper im Profil", d6_s: "Haare zusammengebunden.",
   d7: "Ganzkörper von hinten", d7_s: "", d8: "Ein natürliches Lächeln", d8_s: "Gesicht oder bis zur Taille.",
   p_add: "Foto hinzufügen", p_busy: "Wird hochgeladen …", p_done: "Hochgeladen", p_err: "Nicht hochgeladen.", p_retry: "Noch einmal", p_replace: "Ersetzen", p_remove: "Entfernen",
-  p_big: "Diese Datei ist zu groß für den Upload hier. Schick sie Eyal direkt.", p_type: "Das ist kein Foto. Wähl eine JPEG-, PNG- oder HEIC-Datei.",
+  p_big: "Diese Datei ist zu groß für den Upload hier. Nimm dafür den Album-Link am Ende dieses Schritts.",
+  p_wait: "Wartet …", p_keepold: "Altes Foto behalten",
+  p_sure: "Dieses Foto entfernen?", p_sure_yes: "Ja, entfernen", p_sure_no: "Behalten",
+  album: "Oder einen Link zu einem Album einfügen", album_h: "Wenn ein Foto nicht hochlädt: Leg die Originale in ein geteiltes Album (iCloud, Google Fotos, Dropbox) und füg den Link hier ein.",
+  blocked_h: "Bevor du senden kannst:", p_type: "Das ist kein Foto. Wähl eine JPEG-, PNG- oder HEIC-Datei.",
   p_photo: "Foto {n}",
 
   best_t: "Deine besten Fotos", best_i: "Für deine eigene Seite: deine stärksten Bilder aus Shootings, höchstens zwölf. Noch keine Shootings? Überspring diesen Schritt. Die Digitals reichen für den Anfang.",
@@ -432,7 +448,7 @@ var ICON = {
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
-var canStore = true, live = {}, queue = Promise.resolve(), sending = false, sendErr = false, copied = false;
+var canStore = true, live = {}, asking = {}, queue = Promise.resolve(), sending = false, sendErr = false, copied = false;
 var app = document.getElementById('app');
 var S = load();
 
@@ -482,7 +498,15 @@ var IF = {
   dobbad: function () { return birth() === undefined; }
 };
 function sync() {
-  Array.prototype.forEach.call(app.querySelectorAll('[data-if]'), function (el) { el.hidden = !IF[el.getAttribute('data-if')](); });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-if]'), function (el) {
+    var on = !!IF[el.getAttribute('data-if')]();
+    if (el.hidden !== !on) {
+      el.hidden = !on;
+      var say = el.getAttribute('data-say');
+      if (say) el.textContent = on ? say : '';
+    }
+    if (el.getAttribute('data-if') === 'minor' && on && !el.getAttribute('role')) el.setAttribute('role', 'status');
+  });
 }
 
 /* ---------- dom ---------- */
@@ -534,11 +558,16 @@ function txt(key, o) {
     id: id, name: key, type: o.area ? null : (o.type || 'text'), inputmode: o.mode, autocomplete: o.auto || 'off',
     autocapitalize: o.cap || (o.area ? 'sentences' : 'off'), autocorrect: o.area ? null : 'off', spellcheck: o.area ? 'true' : 'false',
     enterkeyhint: o.area ? null : 'next', rows: o.area ? 3 : null, maxlength: String(o.max || (o.area ? 1500 : 120)),
-    'aria-describedby': hint ? id + '-h' : null
+    'aria-describedby': (hint ? id + '-h ' : '') + id + '-n'
   });
   input.value = S.a[key] == null ? '' : S.a[key];
   var note = h('p', { class: 'note', id: id + '-n', role: 'status', hidden: true });
-  function check() { var v = val(key), msg = v && CHECKS[key] ? CHECKS[key](v) : null; note.textContent = msg || ''; note.hidden = !msg; }
+  function check() {
+    var v = val(key), msg = v && CHECKS[key] ? CHECKS[key](v) : null;
+    if (note.textContent !== (msg || '')) note.textContent = msg || '';
+    note.hidden = !msg;
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
   input.addEventListener('input', function () { S.a[key] = input.value; save(); if (o.area) grow(input); if (!note.hidden) check(); });
   input.addEventListener('blur', function () { if (!o.area) { var v = tidy(key, input.value); if (v !== input.value) input.value = v; S.a[key] = v; save(); } check(); });
   if (!o.area) input.addEventListener('keydown', nextOnEnter);
@@ -572,7 +601,7 @@ function dob() {
   return h('fieldset', { class: 'field' }, h('legend', { text: t('dob') }),
     h('div', { class: 'dob' }, part('dob_d', 2, 'bday-day', 'f-dob_m'), part('dob_m', 2, 'bday-month', 'f-dob_y'), part('dob_y', 4, 'bday-year')),
     h('p', { class: 'hint', id: 'f-dob-h', text: t('dob_h') }),
-    h('p', { class: 'note', role: 'status', 'data-if': 'dobbad', text: t('dob_bad') }));
+    h('p', { class: 'note', role: 'status', 'data-if': 'dobbad', 'data-say': t('dob_bad') }));
 }
 function choice(key, opts, o) {
   o = o || {};
@@ -597,6 +626,25 @@ function yn(key, o) { return choice(key, [['no', t('no')], ['yes', t('yes')]], o
 function list(tag, keys) { return h(tag, { class: 'plain' }, keys.map(function (k) { return h('li', { text: typeof k === 'string' ? t(k) : k[0] }); })); }
 
 /* ---------- uploads ---------- */
+function postUp(body, onProgress) {
+  body.key = KEY; body.sid = S.sid;
+  return new Promise(function (res, rej) {
+    var x = new XMLHttpRequest();
+    x.open('POST', ENDPOINT, true);
+    x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+    x.timeout = 600000;
+    if (x.upload && onProgress) x.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+    x.onload = function () {
+      var j = null;
+      try { j = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status >= 200 && x.status < 300 && j && j.ok) res(j); else rej(new Error((j && j.error) || ('http ' + x.status)));
+    };
+    x.onerror = function () { rej(new Error('network')); };
+    x.ontimeout = function () { rej(new Error('timeout')); };
+    x.onabort = function () { rej(new Error('abort')); };
+    x.send(JSON.stringify(body));
+  });
+}
 function post(body, ms) {
   body.key = KEY; body.sid = S.sid;
   var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, ms || 240000);
@@ -613,10 +661,33 @@ function ftype(f) {
 function slug(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'model'; }
 function fname(id, type) {
   var ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/heic': 'heic', 'image/heif': 'heif', 'image/webp': 'webp' }[type];
-  var what = DNAME[id] ? 'digital-' + id.slice(1) + '-' + DNAME[id] : 'best-' + pad(S.best.indexOf(id) + 1);
-  return slug(val('name') || WHO) + '_' + what + '.' + ext;
+  S.n = (S.n || 0) + 1;
+  var what = DNAME[id] ? 'digital-' + id.slice(1) + '-' + DNAME[id] : 'best-' + pad(S.n);
+  return slug(val('name') || WHO) + '_' + S.sid.slice(0, 6) + '_' + what + '.' + ext;
 }
 function b64(file) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1] || ''); }; r.onerror = rej; r.readAsDataURL(file); }); }
+/* Agencies want a big file, phones make a bigger one. Anything over 1.5 MB is
+   re-encoded to 2000 px on its long side, which keeps the detail and cuts the
+   upload to roughly a fifth. If the browser can't decode it, the original goes. */
+function shrink(file) {
+  if (file.size <= 1536 * 1024) return Promise.resolve({ file: file, type: ftype(file) });
+  return new Promise(function (res) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      try {
+        var w = img.naturalWidth, hh = img.naturalHeight, k = Math.min(1, 2000 / Math.max(w, hh));
+        var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(hh * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) {
+          URL.revokeObjectURL(url);
+          res(b && b.size < file.size ? { file: b, type: 'image/jpeg' } : { file: file, type: ftype(file) });
+        }, 'image/jpeg', 0.82);
+      } catch (e) { URL.revokeObjectURL(url); res({ file: file, type: ftype(file) }); }
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); res({ file: file, type: ftype(file) }); };
+    img.src = url;
+  });
+}
 function thumbOf(file) {
   return new Promise(function (res) {
     var url = URL.createObjectURL(file), img = new Image();
@@ -633,14 +704,20 @@ function pick(id, file) {
   var type = ftype(file);
   if (!type) { live[id] = { status: 'error', msg: t('p_type') }; return paint(id); }
   if (file.size > MAXBYTES) { live[id] = { status: 'error', msg: t('p_big') }; return paint(id); }
-  live[id] = { status: 'busy', file: file, name: file.name }; paint(id);
+  live[id] = { status: 'queued', file: file, name: file.name }; paint(id);
   queue = queue.then(function () {
     if (!live[id] || live[id].file !== file) return;
-    return thumbOf(file).then(function (th) { if (live[id]) { live[id].thumb = th; paint(id); } return b64(file); })
-      .then(function (data) { return post({ op: 'photo', slot: id, name: fname(id, type), type: type, size: file.size, data: data }); })
+    live[id].status = 'busy'; live[id].pct = 0; paint(id);
+    var sending = null;
+    return thumbOf(file).then(function (th) { if (live[id]) { live[id].thumb = th; paint(id); } return shrink(file); })
+      .then(function (s) { sending = s; sending.name = fname(id, s.type); return b64(s.file); })
+      .then(function (data) {
+        return postUp({ op: 'photo', slot: id, name: sending.name, type: sending.type, size: sending.file.size, data: data },
+          function (p) { if (live[id] && live[id].status === 'busy') { live[id].pct = p; paint(id); } });
+      })
       .then(function (r) {
         var old = S.p[id], th = live[id] && live[id].thumb;
-        S.p[id] = { id: r.id, token: r.token, name: fname(id, type), thumb: th || null, at: Date.now() };
+        S.p[id] = { id: r.id, token: r.token, name: sending.name, thumb: th || null, at: Date.now() };
         delete live[id];
         if (old) S.rm.push({ id: old.id, token: old.token });
         save(); paint(id); flush();
@@ -668,8 +745,13 @@ function slotMeta(id) {
 }
 function paint(id) {
   var li = document.getElementById('slot-' + id);
-  if (li) fillSlot(li, id);
+  if (li) {
+    var was = document.activeElement, mark = was && li.contains(was) ? (was.getAttribute('data-act') || (was.type === 'file' ? 'file' : '')) : null;
+    fillSlot(li, id);
+    if (mark) { var back = li.querySelector('[data-act="' + mark + '"]') || li.querySelector('input[type=file]'); if (back) try { back.focus({ preventScroll: true }); } catch (e) {} }
+  }
   var st = document.getElementById('upstate'); if (st) upState(st);
+  var send = document.getElementById('sendbtn'); if (send) bar();
 }
 function fillSlot(li, id) {
   var m = slotMeta(id), rec = S.p[id], lv = live[id], inId = 'in-' + id;
@@ -685,21 +767,27 @@ function fillSlot(li, id) {
     }
     frame.appendChild(h('span', { class: 'add', html: ICON.plus }, h('span', { text: t('p_add') })));
   }
-  var input = h('input', { type: 'file', accept: 'image/*', id: inId, 'aria-label': m.title + '. ' + t(rec ? 'p_replace' : 'p_add') });
+  var input = h('input', { type: 'file', accept: 'image/*', id: inId, 'aria-label': (m.n ? m.n + '. ' : '') + m.title + '. ' + (m.sub ? m.sub + ' ' : '') + t(rec ? 'p_replace' : 'p_add') });
   input.addEventListener('change', function () { var f = input.files && input.files[0]; input.value = ''; if (f) pick(id, f); });
   frame.appendChild(input);
   var cap = h('div', { class: 'cap' }, h('b', { text: m.title }), m.kind ? h('span', { text: m.sub || '\u00a0' }) : null);
-  if (lv && lv.status === 'busy') cap.appendChild(h('span', { role: 'status', text: t('p_busy') }));
+  if (lv && lv.status === 'queued') cap.appendChild(h('span', { text: t('p_wait') }));
+  else if (lv && lv.status === 'busy') cap.appendChild(h('span', { role: 'status', text: t('p_busy') + (lv.pct ? ' ' + Math.round(lv.pct * 100) + '%' : '') }));
   else if (lv && lv.status === 'error') {
     cap.appendChild(h('span', { class: 'err', role: 'alert', text: lv.msg }));
     cap.appendChild(h('div', { class: 'tools' },
-      lv.file ? h('button', { type: 'button', class: 'tool', text: t('p_retry'), onclick: function () { pick(id, lv.file); } }) : null,
-      h('button', { type: 'button', class: 'tool', text: t('p_remove'), onclick: function () { if (rec) { delete live[id]; paint(id); } else removePhoto(id); } })));
+      lv.file ? h('button', { type: 'button', class: 'tool', 'data-act': 'retry', text: t('p_retry'), onclick: function () { pick(id, lv.file); } }) : null,
+      h('button', { type: 'button', class: 'tool', 'data-act': 'remove', text: t(rec ? 'p_keepold' : 'p_remove'), onclick: function () { if (rec) { delete live[id]; paint(id); } else removePhoto(id); } })));
+  } else if (rec && asking[id]) {
+    cap.appendChild(h('span', { class: 'err', role: 'status', text: t('p_sure') }));
+    cap.appendChild(h('div', { class: 'tools' },
+      h('button', { type: 'button', class: 'tool', 'data-act': 'remove', text: t('p_sure_yes'), onclick: function () { delete asking[id]; removePhoto(id); } }),
+      h('button', { type: 'button', class: 'tool', 'data-act': 'keep', text: t('p_sure_no'), onclick: function () { delete asking[id]; paint(id); } })));
   } else if (rec) {
     cap.appendChild(h('span', { class: 'up', role: 'status', html: ICON.check }, h('span', { text: t('p_done') })));
     cap.appendChild(h('div', { class: 'tools' },
-      h('button', { type: 'button', class: 'tool', text: t('p_replace'), onclick: function () { input.click(); } }),
-      h('button', { type: 'button', class: 'tool', text: t('p_remove'), onclick: function () { removePhoto(id); } })));
+      h('button', { type: 'button', class: 'tool', 'data-act': 'replace', text: t('p_replace'), onclick: function () { input.click(); } }),
+      h('button', { type: 'button', class: 'tool', 'data-act': 'remove', text: t('p_remove'), onclick: function () { asking[id] = 1; paint(id); } })));
   }
   li.appendChild(frame); li.appendChild(cap);
 }
@@ -720,7 +808,7 @@ function drawBest() {
 }
 function counts() {
   var busy = 0, err = 0;
-  Object.keys(live).forEach(function (k) { if (live[k].status === 'busy') busy++; else if (live[k].file) err++; });
+  Object.keys(live).forEach(function (k) { if (live[k].status === 'busy' || live[k].status === 'queued') busy++; else if (live[k].file) err++; });
   return { busy: busy, err: err };
 }
 function upState(el) {
@@ -744,15 +832,25 @@ function sections(lang) {
     ['s_look', 'looks', [[L('hair'), val('hair')], [L('eyes'), val('eyes')],
       [L('l_marks'), a.marks === 'yes' ? (val('marks_where') || L('yes')) : a.marks === 'no' ? L('none') : '']]],
     ['s_exp', 'exp', [[L('l_signed'), a.signed === 'yes' ? (val('signed_with') || L('yes')) : yn('signed')], [L('l_applied'), a.applied === 'yes' ? (val('applied_to') || L('yes')) : yn('applied')], [L('about'), val('about')], [L('other'), val('other')]]],
-    ['s_dig', 'digi', [[L('l_dig'), L('v_digi', { n: nd })]]],
+    ['s_dig', 'digi', [[L('l_dig'), L('v_digi', { n: nd })], [L('v_album'), val('album')]]],
     ['s_best', 'best', [[L('l_best'), String(S.best.filter(function (id) { return S.p[id]; }).length)], [L('l_credits'), val('credits')], [L('l_rights'), a.rights ? L('yes') : '']]],
     ['s_yes', 'yes', [[L('l_page'), a.yes_page ? L('yes') : L('no')], [L('l_apply'), a.yes_apply ? L('yes') : L('no')]]]
   ];
   return out;
 }
+/* What must be true before anything can go to Eyal: her two yeses, and, if she
+   is under 18, a parent or guardian filled in with them. The rest she may send
+   incomplete and finish later. */
+function blocked() {
+  var b = [];
+  if (!S.a.yes_page || !S.a.yes_apply) b.push([t('m_yes'), 'yes']);
+  if (minor() && (!val('g_name') || !val('g_contact') || !S.a.g_ok)) b.push([t('m_guardian'), 'you']);
+  if (counts().busy) b.push([t('up_busy'), 'digi']);
+  return b;
+}
 function missing() {
   var m = [], b = birth();
-  function need(k, scr, label) { if (!val(k)) m.push([t(label || k), scr]); }
+  function need(k, scr, label) { if (!val(k) || (CHECKS[k] && CHECKS[k](val(k)))) m.push([t(label || k), scr]); }
   need('name', 'you'); if (!b) m.push([t('dob'), 'you']); if (!S.a.division) m.push([t('division'), 'you']);
   if (minor() && (!val('g_name') || !val('g_contact') || !S.a.g_ok)) m.push([t('m_guardian'), 'you']);
   need('city', 'home'); need('country', 'home'); need('nationality', 'home');
@@ -766,7 +864,8 @@ function missing() {
   return m;
 }
 function summary() {
-  var b = birth(), lines = [(val('name') || WHO).toUpperCase() + ': questionnaire answers', 'Sent ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC, language ' + (S.lang || 'en') + ', session ' + S.sid, ''];
+  var miss = missing(), b = birth(), lines = [(val('name') || WHO).toUpperCase() + ': questionnaire answers', 'Sent ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC, language ' + (S.lang || 'en') + ', session ' + S.sid,
+    miss.length ? 'STILL MISSING (' + miss.length + '): ' + miss.map(function (x) { return x[0]; }).join(', ') : 'Nothing missing.', ''];
   sections('en').forEach(function (s) {
     lines.push(t(s[0], null, 'en').toUpperCase());
     s[2].forEach(function (r) { lines.push(r[0] + ': ' + (r[1] || '(empty)')); });
@@ -857,7 +956,10 @@ var V = {
   },
   digi: function () {
     return h('div', { class: 'screen' }, head(t('dig_t'), t('dig_i')),
-      h('ul', { class: 'grid' }, DIGI.map(function (d) { return slot(d[0]); })));
+      h('details', { style: 'margin:0 0 32px' }, h('summary', null, h('span', { text: t('how_h') }), h('span', { html: ICON.plus, style: 'display:flex' })),
+        h('div', { class: 'in' }, list('ul', ['how_1', 'how_2', 'how_3', 'how_4', 'how_5', 'how_6', 'how_7']))),
+      h('ul', { class: 'grid' }, DIGI.map(function (d) { return slot(d[0]); })),
+      txt('album', { area: false, optional: true, label: t('album'), hint: t('album_h'), type: 'url', mode: 'url', max: 300 }));
   },
   best: function () {
     var el = h('div', { class: 'screen' }, head(t('best_t'), t('best_i')), h('ul', { class: 'grid', id: 'best' }),
@@ -879,11 +981,11 @@ var V = {
       return h('div', null, h('dt', { text: t(s[0]).replace(/ \(EU\)$/, '') }), h('dd', { class: v ? null : 'none' }, v || '–', v && s[1] ? h('small', { text: t('cm') }) : null));
     });
     var where = [val('city'), val('country')].filter(Boolean).join(', ');
-    var st = h('p', { id: 'upstate', hidden: true }); upState(st);
+    var st = h('p', { id: 'upstate', role: 'status', hidden: true }); upState(st);
     return h('div', { class: 'screen' }, head(t('chk_t'), t('chk_i')),
       h('div', { class: 'card' }, (S.p.d1 && S.p.d1.thumb) ? h('img', { class: 'hero', src: S.p.d1.thumb, alt: t('d1') }) : null, h('p', { class: 'who', text: val('name') || WHO }), h('p', { class: 'where', text: where || ' ' }),
         h('dl', { class: 'stats' }, stat),
-        h('div', { class: 'strip' }, DIGI.slice(S.p.d1 && S.p.d1.thumb ? 1 : 0).map(function (d) { var r = S.p[d[0]]; return h('div', null, r && r.thumb ? h('img', { src: r.thumb, alt: t(d[0]) }) : null); })),
+        h('div', { class: 'strip' }, DIGI.map(function (d) { var r = S.p[d[0]]; return h('div', null, r && r.thumb ? h('img', { src: r.thumb, alt: t(d[0]) }) : null); })),
         h('button', { type: 'button', class: 'link small', style: 'margin-top:16px', text: t('change_mea'), onclick: function () { go('measure'); } })),
       st,
       h('h2', { text: t('miss_h'), style: 'margin-top:0' }),
@@ -894,6 +996,15 @@ var V = {
         return h('section', { class: 'sec' }, h('div', { class: 'sec-h' }, h('h2', { text: t(s[0]) }), h('button', { type: 'button', class: 'link small', text: t('change'), 'aria-label': t('change') + ': ' + t(s[0]), onclick: function () { go(s[1]); } })),
           rows.length ? h('dl', null, rows.map(function (r) { return [h('dt', { text: r[0] }), h('dd', { text: r[1] })]; }).reduce(function (x, y) { return x.concat(y); }, [])) : null);
       }),
+      (function () {
+        var stop = blocked();
+        if (!stop.length) return null;
+        return h('div', { id: 'blockwhy', class: 'stack', style: 'margin-top:24px' },
+          h('p', { class: 'alert', text: t('blocked_h') }),
+          h('ul', { class: 'miss' }, stop.map(function (s) {
+            return h('li', null, h('button', { type: 'button', class: 'link', onclick: function () { go(s[1]); } }, h('span', { text: s[0] }), h('span', { text: t('add') })));
+          })));
+      })(),
       h('div', { id: 'sendnote', class: 'stack', style: 'margin-top:24px' },
         sendErr ? h('p', { class: 'alert', role: 'alert', text: t('send_err') }) : null,
         sendErr ? h('button', { type: 'button', class: 'link', text: t('copy'), onclick: copyOut }) : null,
@@ -914,7 +1025,7 @@ function copyOut() {
   function legacy() { var ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta); }
 }
 function send() {
-  if (sending) return;
+  if (sending || blocked().length) return;
   sending = true; sendErr = false; copied = false; bar();
   flush().then(function () { return post({ op: 'answers', lang: S.lang, name: slug(val('name') || WHO), text: summary(), json: JSON.stringify(exportData()) }, 90000); })
     .then(function () { sending = false; S.sent = new Date().toISOString(); save(); go('done'); },
@@ -934,8 +1045,15 @@ function top() {
 function bar() {
   var old = document.getElementById('bar'), name = SCREENS[S.i], el = null;
   if (name === 'welcome') el = h('div', { class: 'col' }, h('button', { type: 'button', class: 'btn', text: t('start'), onclick: function () { go('you'); } }));
-  else if (name === 'check') el = h('div', { class: 'col' }, h('button', { type: 'button', class: 'back', text: t('back'), onclick: back }),
-    h('button', { type: 'button', class: 'btn', disabled: sending, text: sending ? t('sending') : t('send'), onclick: send }));
+  else if (name === 'check') {
+    var stop = blocked();
+    el = h('div', { class: 'col' }, h('button', { type: 'button', class: 'back', text: t('back'), onclick: back }),
+      h('button', {
+        type: 'button', class: 'btn', id: 'sendbtn', disabled: sending || stop.length > 0,
+        'aria-describedby': stop.length ? 'blockwhy' : null,
+        text: sending ? t('sending') : t('send'), onclick: send
+      }));
+  }
   else if (S.i >= FIRST && S.i < LAST) el = h('div', { class: 'col' }, h('button', { type: 'button', class: 'back', text: t('back'), onclick: back }),
     h('button', { type: 'button', class: 'btn', text: t('next'), onclick: function () { go(S.i + 1); } }));
   var nb = h('footer', { class: el ? 'bar' : '', id: 'bar' }, el);
