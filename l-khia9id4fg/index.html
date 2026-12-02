@@ -452,8 +452,8 @@ de: {
 'use strict';
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbwXTMbTBSYwNZ1dG0_iW_Wr9Kj_r0My6AaXZCzQNbFQ-x0qnW8YfP60DPecJVdZGVUFfw/exec", KEY = "nzXtcuqFsLFIBdONehZYkgxT", WHO = "Louis Grzimek";
 var LS = 'lgq1', MAXBEST = 12, MAXBYTES = 30 * 1024 * 1024;
-var SCREENS = ['lang', 'welcome', 'you', 'home', 'contact', 'looks', 'measure', 'exp', 'page', 'how', 'digi', 'best', 'yes', 'check', 'done'];
-var FIRST = 2, LAST = 13;
+var SCREENS = ['welcome', 'you', 'home', 'contact', 'looks', 'measure', 'exp', 'page', 'how', 'digi', 'best', 'yes', 'check', 'done'];
+var FIRST = 1, LAST = 12;
 var DIGI = [['d1', 'face'], ['d2', 'face'], ['d3', 'faceS'], ['d4', 'half'], ['d5', 'full'], ['d6', 'fullS'], ['d7', 'full'], ['d8', 'half']];
 var DNAME = { d1: 'face-front-hair-down', d2: 'face-front-hair-back', d3: 'face-side', d4: 'waist-up-front', d5: 'full-front', d6: 'full-side', d7: 'full-back', d8: 'smile' };
 var ICON = {
@@ -466,7 +466,12 @@ var S = load();
 
 /* ---------- state ---------- */
 function rid() { var a = new Uint8Array(6); (window.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
-function blank() { return { v: 1, lang: null, i: 0, sid: rid(), a: { name: WHO }, p: {}, best: [], rm: [], sent: null }; }
+function guessLang() {
+  var list = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; i < list.length; i++) if (/^de\b/i.test(list[i])) return 'de';
+  return 'en';
+}
+function blank() { return { v: 1, lang: guessLang(), i: 0, sid: rid(), a: { name: WHO }, p: {}, best: [], rm: [], sent: null }; }
 function load() {
   try {
     localStorage.setItem(LS + 't', '1'); localStorage.removeItem(LS + 't');
@@ -918,12 +923,6 @@ function privacy() {
     h('div', { class: 'in small' }, ['pr_1', 'pr_2', 'pr_3', 'pr_4'].map(function (k) { return h('p', { text: t(k) }); }), wipeBox()));
 }
 var V = {
-  lang: function () {
-    function row(code, label) { return h('button', { type: 'button', class: 'langrow', lang: code, text: label, onclick: function () { S.lang = code; save(); go('welcome'); } }); }
-    return h('div', { class: 'screen first' }, h('h1', { text: val('name') || WHO, tabindex: '-1' }),
-      h('p', { text: T.en.lang_q, lang: 'en' }), h('p', { text: T.de.lang_q, lang: 'de', class: 'muted' }),
-      h('div', { class: 'langrows' }, row('en', 'English'), row('de', 'Deutsch')));
-  },
   welcome: function () {
     return h('div', { class: 'screen' }, head(t('w_title', { first: first() }), t('w_p1')),
       canStore ? null : h('p', { class: 'note', style: 'margin-bottom:24px', text: t('saved_off') }),
@@ -1057,8 +1056,7 @@ function send() {
 
 /* ---------- frame ---------- */
 function top() {
-  var name = SCREENS[S.i], inSteps = S.i >= FIRST && S.i <= LAST, n = S.i - FIRST + 1, m = LAST - FIRST + 1, ticks = [], i;
-  if (name === 'lang') return h('header', { class: 'top' }, h('div', { class: 'col' }));
+  var inSteps = S.i >= FIRST && S.i <= LAST, n = S.i - FIRST + 1, m = LAST - FIRST + 1, ticks = [], i;
   for (i = 1; i <= m; i++) ticks.push(h('i', { class: i < n ? 'done' : i === n ? 'now' : '' }));
   function lb(code) { return h('button', { type: 'button', 'aria-pressed': String(S.lang === code), 'aria-label': code === 'en' ? 'English' : 'Deutsch', lang: code, text: code.toUpperCase(), onclick: function () { if (S.lang !== code) { S.lang = code; save(); render(false); } } }); }
   return h('header', { class: 'top' }, h('div', { class: 'col' },
@@ -1100,7 +1098,7 @@ function render(moved) {
   if (moved) { window.scrollTo(0, 0); var h1 = app.querySelector('h1'); if (h1) try { h1.focus({ preventScroll: true }); } catch (e) {} }
 }
 window.addEventListener('popstate', function (e) { if (e.state && typeof e.state.i === 'number') { S.i = e.state.i; save(); sendErr = false; copied = false; render(true); } });
-if (!S.lang) S.i = 0;
+if (!S.lang) S.lang = guessLang();
 if (S.i < 0 || S.i >= SCREENS.length) S.i = 0;
 try { history.replaceState({ i: S.i, prev: null }, ''); } catch (e) {}
 render(false);
