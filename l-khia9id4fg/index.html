@@ -206,7 +206,7 @@ en: {
   saved_off: "This browser can’t save your answers, so please finish in one go.",
 
   w_title: "Hi {first}.",
-  w_p1: "This is everything Eyal needs to build your page and apply to agencies with you. Eleven short steps, one at a time.",
+  w_p1: "This is everything Eyal needs to build your page and apply to agencies with you. Twelve short steps, one at a time.",
   w_ready: "Have ready",
   w_r1: "A soft measuring tape", w_r2: "Daylight and a plain, light wall", w_r3: "Someone to take eight photos of you",
   w_p2: "Stop whenever you like. Your answers stay saved on this phone.",
@@ -260,6 +260,12 @@ en: {
   about: "About you", about_h: "Two or three sentences: what you do, and any modelling so far.",
   other: "Anything else we should know?", other_h: "For example when you’re free, or work you don’t want to do.",
 
+  page_t: "Your page", page_i: "The page we build for you, and what we write to agencies in.",
+  langs_q: "Which languages should your page be in?",
+  langs_h: "Agencies in Germany read German; everyone else reads English. Both is normal, and costs you nothing.",
+  lang_en_o: "English", lang_de_o: "Deutsch", lang_other_o: "Another language",
+  lang_other: "Which one?", lang_other_h: "If you work somewhere else as well.",
+  s_page: "Your page", l_langs: "Page languages",
   how_t: "Your digitals",
   how_i: "Digitals are plain phone photos that show how you look today. Agencies also call them polaroids. You’ll take eight; together they cover every request in the agency pages we’ve read so far. These rules are on the next step too, so you can check them while you shoot.",
   how_h: "How to take them",
@@ -324,7 +330,7 @@ de: {
   saved_off: "Dieser Browser kann deine Antworten nicht speichern. Füll bitte alles in einem Durchgang aus.",
 
   w_title: "Hallo {first}.",
-  w_p1: "Hier steht alles, was Eyal braucht, um deine Seite zu bauen und dich gemeinsam mit dir bei Agenturen zu bewerben. Elf kurze Schritte, einer nach dem anderen.",
+  w_p1: "Hier steht alles, was Eyal braucht, um deine Seite zu bauen und dich gemeinsam mit dir bei Agenturen zu bewerben. Zwölf kurze Schritte, einer nach dem anderen.",
   w_ready: "Leg dir bereit",
   w_r1: "Ein weiches Maßband", w_r2: "Tageslicht und eine schlichte, helle Wand", w_r3: "Jemanden, der acht Fotos von dir macht",
   w_p2: "Du kannst jederzeit aufhören. Deine Antworten bleiben auf diesem Handy.",
@@ -378,6 +384,12 @@ de: {
   about: "Über dich", about_h: "Zwei, drei Sätze: was du machst und was du bisher als Model gemacht hast.",
   other: "Sollten wir sonst noch etwas wissen?", other_h: "Zum Beispiel, wann du Zeit hast, oder Jobs, die du nicht machen möchtest.",
 
+  page_t: "Deine Seite", page_i: "Die Seite, die wir für dich bauen, und die Sprache, in der wir Agenturen anschreiben.",
+  langs_q: "In welchen Sprachen soll deine Seite sein?",
+  langs_h: "Agenturen in Deutschland lesen Deutsch, alle anderen Englisch. Beides ist normal und kostet dich nichts.",
+  lang_en_o: "Englisch", lang_de_o: "Deutsch", lang_other_o: "Eine weitere Sprache",
+  lang_other: "Welche?", lang_other_h: "Falls du auch woanders arbeitest.",
+  s_page: "Deine Seite", l_langs: "Sprachen der Seite",
   how_t: "Deine Digitals",
   how_i: "Digitals sind schlichte Handyfotos, die zeigen, wie du heute aussiehst. Agenturen nennen sie auch Polas. Du machst acht. Zusammen decken sie alles ab, was die Agenturseiten verlangen, die wir bisher gelesen haben. Die Regeln stehen auch im nächsten Schritt, damit du sie beim Fotografieren nachlesen kannst.",
   how_h: "So macht ihr sie",
@@ -440,8 +452,8 @@ de: {
 'use strict';
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbwXTMbTBSYwNZ1dG0_iW_Wr9Kj_r0My6AaXZCzQNbFQ-x0qnW8YfP60DPecJVdZGVUFfw/exec", KEY = "nzXtcuqFsLFIBdONehZYkgxT", WHO = "Louis Grzimek";
 var LS = 'lgq1', MAXBEST = 12, MAXBYTES = 30 * 1024 * 1024;
-var SCREENS = ['lang', 'welcome', 'you', 'home', 'contact', 'looks', 'measure', 'exp', 'how', 'digi', 'best', 'yes', 'check', 'done'];
-var FIRST = 2, LAST = 12;
+var SCREENS = ['lang', 'welcome', 'you', 'home', 'contact', 'looks', 'measure', 'exp', 'page', 'how', 'digi', 'best', 'yes', 'check', 'done'];
+var FIRST = 2, LAST = 13;
 var DIGI = [['d1', 'face'], ['d2', 'face'], ['d3', 'faceS'], ['d4', 'half'], ['d5', 'full'], ['d6', 'fullS'], ['d7', 'full'], ['d8', 'half']];
 var DNAME = { d1: 'face-front-hair-down', d2: 'face-front-hair-back', d3: 'face-side', d4: 'waist-up-front', d5: 'full-front', d6: 'full-side', d7: 'full-back', d8: 'smile' };
 var ICON = {
@@ -495,7 +507,8 @@ var IF = {
   marks: function () { return S.a.marks === 'yes'; },
   signed: function () { return S.a.signed === 'yes'; },
   applied: function () { return S.a.applied === 'yes'; },
-  dobbad: function () { return birth() === undefined; }
+  dobbad: function () { return birth() === undefined; },
+  otherlang: function () { return !!S.a.site_other; }
 };
 function sync() {
   Array.prototype.forEach.call(app.querySelectorAll('[data-if]'), function (el) {
@@ -832,6 +845,7 @@ function sections(lang) {
     ['s_look', 'looks', [[L('hair'), val('hair')], [L('eyes'), val('eyes')],
       [L('l_marks'), a.marks === 'yes' ? (val('marks_where') || L('yes')) : a.marks === 'no' ? L('none') : '']]],
     ['s_exp', 'exp', [[L('l_signed'), a.signed === 'yes' ? (val('signed_with') || L('yes')) : yn('signed')], [L('l_applied'), a.applied === 'yes' ? (val('applied_to') || L('yes')) : yn('applied')], [L('about'), val('about')], [L('other'), val('other')]]],
+    ['s_page', 'page', [[L('l_langs'), [a.site_en ? L('lang_en_o') : '', a.site_de ? L('lang_de_o') : '', a.site_other ? (val('lang_other') || L('lang_other_o')) : ''].filter(Boolean).join(', ')]]],
     ['s_dig', 'digi', [[L('l_dig'), L('v_digi', { n: nd })], [L('v_album'), val('album')]]],
     ['s_best', 'best', [[L('l_best'), String(S.best.filter(function (id) { return S.p[id]; }).length)], [L('l_credits'), val('credits')], [L('l_rights'), a.rights ? L('yes') : '']]],
     ['s_yes', 'yes', [[L('l_page'), a.yes_page ? L('yes') : L('no')], [L('l_apply'), a.yes_apply ? L('yes') : L('no')]]]
@@ -858,6 +872,7 @@ function missing() {
   need('hair', 'looks'); need('eyes', 'looks'); need('clothing', 'looks'); need('shoe', 'looks');
   need('height', 'measure'); need('bust', 'measure', bustKey()); need('waist', 'measure'); need('hips', 'measure');
   need('about', 'exp');
+  if (!S.a.site_en && !S.a.site_de && !S.a.site_other) m.push([t('l_langs'), 'page']);
   var nd = DIGI.filter(function (d) { return S.p[d[0]]; }).length;
   if (nd < 8) m.push([t('m_digi', { n: nd }), 'digi']);
   if (!S.a.yes_page || !S.a.yes_apply) m.push([t('m_yes'), 'yes']);
@@ -949,6 +964,14 @@ var V = {
       yn('signed', { hint: null }), txt('signed_with', { when: 'signed', hint: null, cap: 'words' }),
       yn('applied', { hint: t('applied_h') }), txt('applied_to', { when: 'applied', hint: null, cap: 'sentences' }),
       txt('about', { area: true }), txt('other', { area: true, optional: true }));
+  },
+  page: function () {
+    return h('div', { class: 'screen' }, head(t('page_t'), t('page_i')),
+      h('fieldset', { class: 'field' }, h('legend', { text: t('langs_q') }),
+        h('p', { class: 'hint', text: t('langs_h'), style: 'margin:0 0 8px' }),
+        h('div', { class: 'checks', style: 'margin-bottom:0' },
+          tick('site_en', t('lang_en_o')), tick('site_de', t('lang_de_o')), tick('site_other', t('lang_other_o')))),
+      txt('lang_other', { when: 'otherlang', cap: 'words' }));
   },
   how: function () {
     return h('div', { class: 'screen' }, head(t('how_t'), t('how_i')),
