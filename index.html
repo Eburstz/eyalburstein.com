@@ -1228,9 +1228,12 @@
     const targets = [["General", "the whole site"]].concat(WORKS.map(w => [w.title, w.title]), [["Exhibitions","Exhibitions"],["Collections","Collections"],["Press","Press"],["About","About"]]);
     const all = () => targets.map(t => [t[0], get(t[0])]).filter(t => t[1]);
     const bar = document.createElement("div"); bar.className = "notebar";
-    bar.innerHTML = '<span id="noteN"></span><div><button type="button" id="noteClear">Clear</button><button type="button" class="go" id="noteSend">Send notes</button></div>';
+    bar.innerHTML = '<span id="noteN"></span><div><button type="button" id="noteLog">Log</button><button type="button" id="noteClear">Clear</button><button type="button" class="go" id="noteSend">Send notes</button></div>';
     document.body.appendChild(bar);
     const tally = () => { const n = all().length; document.getElementById("noteN").textContent = n ? n + (n === 1 ? " note" : " notes") : "Notes mode: write under any project"; };
+    const getLog = () => { try { return JSON.parse(localStorage.getItem("notes:log") || "[]"); } catch (e) { return []; } };
+    const pushLog = text => { try { const log = getLog(); log.push({date: new Date().toISOString().slice(0,16).replace("T"," "), text}); localStorage.setItem("notes:log", JSON.stringify(log)); } catch (e) {} };
+    const clearAll = () => { targets.forEach(t => set(t[0], "")); document.querySelectorAll(".note").forEach(t => t.value = ""); tally(); };
     WORKS.forEach(w => { const b = document.getElementById("b-" + w.id); b.insertBefore(box(w.title, w.title), b.firstChild); });
     [["exhibitions","Exhibitions"],["collections","Collections"],["press","Press"]].forEach(x => { const h = document.querySelector("#" + x[0] + " h2"); h.after(box(x[1], x[1])); });
     document.querySelector("#about h2").after(box("About", "About"));
@@ -1238,9 +1241,17 @@
     document.getElementById("noteSend").addEventListener("click", async () => { const a = all(); if (!a.length) return;
       const text = "Notes on eyalburstein.com\n\n" + a.map(t => "[" + t[0] + "] " + t[1]).join("\n\n");
       const btn = document.getElementById("noteSend");
-      try { if (navigator.share) { await navigator.share({text}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-      try { await navigator.clipboard.writeText(text); btn.textContent = "Copied, now paste to Claude"; } catch (e) { prompt("Copy these notes:", text); } });
-    document.getElementById("noteClear").addEventListener("click", () => { if (!confirm("Delete all notes on this device?")) return; targets.forEach(t => set(t[0], "")); document.querySelectorAll(".note").forEach(t => t.value = ""); tally(); });
+      pushLog(text);
+      let sent = false;
+      try { if (navigator.share) { await navigator.share({text}); sent = true; } } catch (e) { if (e && e.name === "AbortError") { clearAll(); return; } }
+      if (!sent) { try { await navigator.clipboard.writeText(text); btn.textContent = "Copied, now paste to Claude"; } catch (e) { prompt("Copy these notes:", text); } }
+      clearAll();
+      setTimeout(() => { btn.textContent = "Send notes"; }, 2500); });
+    document.getElementById("noteClear").addEventListener("click", () => { if (!confirm("Delete all notes on this device?")) return; clearAll(); });
+    document.getElementById("noteLog").addEventListener("click", () => { const log = getLog(); if (!log.length) { alert("No sent notes logged yet on this device."); return; }
+      const text = log.map(e => "--- " + e.date + " ---\n" + e.text).join("\n\n");
+      navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {});
+      prompt("All sent notes (copied to clipboard) — newest last:", text); });
     tally();
   }
   const setTopH = () => document.documentElement.style.setProperty("--top-h", (document.querySelector(".top").offsetHeight - 1) + "px");
