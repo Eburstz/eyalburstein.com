@@ -137,6 +137,10 @@ textarea{font-size:var(--t3);line-height:1.38;resize:none;overflow:hidden;min-he
 .cap .up{color:var(--ok);display:flex;align-items:center;gap:var(--s1)}
 .cap .up svg{width:14px;height:14px}
 .cap .err{color:var(--bad)}
+.eyebrow{font-size:var(--t1);line-height:1.43;color:var(--graphite);margin:0 0 var(--s2)}
+.grid.one{grid-template-columns:1fr;max-width:18.5rem;margin-inline:auto}
+.grid.one .cap b,.grid.one .cap b + span{display:none}
+.rules{max-width:28rem;margin:calc(var(--s6) * -1 + 4px) 0 var(--s6)}
 .slot .frame{cursor:grab}
 .slot.lift{opacity:.98}
 .slot.lift .frame{cursor:grabbing;box-shadow:0 12px 28px rgba(28,30,33,.22)}
@@ -269,7 +273,7 @@ en: {
   lang_other: "Which one?", lang_other_h: "If you work somewhere else as well.",
   s_page: "Your page", l_langs: "Page languages",
   how_t: "Your digitals",
-  how_i: "Digitals are plain phone photos that show how you look today. Agencies also call them polaroids. You’ll take eight; together they cover every request in the agency pages we’ve read so far. These rules are on the next step too, so you can check them while you shoot.",
+  how_i: "Digitals are plain phone photos that show how you look today. Agencies also call them polaroids. You’ll take eight; together they cover every request in the agency pages we’ve read so far. The next screens take you through them one at a time, with the rules on each.",
   how_h: "How to take them",
   how_1: "Daylight, facing a window.", how_2: "A plain, light wall behind you.", how_3: "No make-up, no filters, no retouching.",
   how_4: "Fitted, plain clothes: skinny jeans and a fitted top. Heels for the full-length photos if you have them.",
@@ -277,6 +281,18 @@ en: {
   how_7: "No swimwear or underwear. Where an agency asks for either, we send this clothed set.",
 
   dig_t: "The eight digitals", dig_i: "These are the ones the agencies ask for. Add each one when it’s ready. It uploads straight away, and you can replace it. Original photos, please, not screenshots.",
+  p_of: "Photo {n} of 8",
+  d1_i: "Hair down and loose. Face a window, look straight into the camera, mouth relaxed \u2014 no smile. Head and shoulders in the frame.",
+  d2_i: "The same again, with your hair tied back off your face so your hairline and jaw show. Look straight into the camera.",
+  d3_i: "Turn your head and shoulders to one side, hair still tied back, and look straight ahead \u2014 not at the camera.",
+  d4_i: "From the waist up, facing the camera, arms by your side. Stand straight, shoulders relaxed, no posing.",
+  d5_i: "Head to feet, facing the camera, arms by your side, feet together. Heels if you have them. Leave a little space above your head and below your feet.",
+  d6_i: "Head to feet, turned fully side-on, arms by your side, hair tied back. Look straight ahead.",
+  d7_i: "Head to feet with your back to the camera, arms by your side, standing straight.",
+  d8_i: "One relaxed photo with a real smile, face or waist up, looking at the camera.",
+  shot_rules: "Daylight, a plain light wall, no make-up, no filters, no retouching. Phone upright, taken by someone else.",
+  digsum_t: "Your eight digitals", digsum_i: "Here they are together. This is the set that goes to the agencies.",
+  digsum_h: "Tap a photo to replace it, or an empty one to add it.",
   d1: "Face, front", d1_s: "Hair down.", d2: "Face, front", d2_s: "Hair tied back.", d3: "Face, side", d3_s: "Hair tied back.",
   d4: "Waist up, front", d4_s: "", d5: "Full length, front", d5_s: "", d6: "Full length, side", d6_s: "Hair tied back.",
   d7: "Full length, back", d7_s: "", d8: "A natural smile", d8_s: "Face or waist up.",
@@ -395,7 +411,7 @@ de: {
   lang_other: "Welche?", lang_other_h: "Falls du auch woanders arbeitest.",
   s_page: "Deine Seite", l_langs: "Sprachen der Seite",
   how_t: "Deine Digitals",
-  how_i: "Digitals sind schlichte Handyfotos, die zeigen, wie du heute aussiehst. Agenturen nennen sie auch Polas. Du machst acht. Zusammen decken sie alles ab, was die Agenturseiten verlangen, die wir bisher gelesen haben. Die Regeln stehen auch im nächsten Schritt, damit du sie beim Fotografieren nachlesen kannst.",
+  how_i: "Digitals sind schlichte Handyfotos, die zeigen, wie du heute aussiehst. Agenturen nennen sie auch Polas. Du machst acht. Zusammen decken sie alles ab, was die Agenturseiten verlangen, die wir bisher gelesen haben. Die nächsten Schritte führen dich eins nach dem anderen durch, mit den Regeln auf jedem.",
   how_h: "So macht ihr sie",
   how_1: "Tageslicht, mit dem Gesicht zum Fenster.", how_2: "Hinter dir eine schlichte, helle Wand.", how_3: "Kein Make-up, keine Filter, keine Retusche.",
   how_4: "Schlichte, eng anliegende Kleidung: Skinny Jeans und ein enges Oberteil. Für die Ganzkörperfotos hohe Schuhe, wenn du welche hast.",
@@ -403,6 +419,18 @@ de: {
   how_7: "Keine Bademode, keine Unterwäsche. Wenn eine Agentur das verlangt, schicken wir dieses bekleidete Set.",
 
   dig_t: "Die acht Digitals", dig_i: "Die verlangen die Agenturen. Füg jedes Foto hinzu, sobald es fertig ist. Es wird sofort hochgeladen, und du kannst es ersetzen. Bitte Originalfotos, keine Screenshots.",
+  p_of: "Foto {n} von 8",
+  d1_i: "Haare offen. Stell dich zum Fenster, schau gerade in die Kamera, Mund entspannt \u2014 kein L\u00e4cheln. Kopf und Schultern im Bild.",
+  d2_i: "Dasselbe noch einmal, Haare aus dem Gesicht zur\u00fcckgebunden, damit Haaransatz und Kiefer zu sehen sind. Schau gerade in die Kamera.",
+  d3_i: "Dreh Kopf und Schultern zur Seite, Haare weiter zur\u00fcckgebunden, und schau geradeaus \u2014 nicht in die Kamera.",
+  d4_i: "Ab der Taille aufw\u00e4rts, zur Kamera gewandt, Arme seitlich. Steh gerade, Schultern locker, keine Posen.",
+  d5_i: "Von Kopf bis Fu\u00df, zur Kamera gewandt, Arme seitlich, F\u00fc\u00dfe zusammen. Hohe Schuhe, wenn du welche hast. Lass \u00fcber dem Kopf und unter den F\u00fc\u00dfen etwas Luft.",
+  d6_i: "Von Kopf bis Fu\u00df, ganz zur Seite gedreht, Arme seitlich, Haare zur\u00fcckgebunden. Schau geradeaus.",
+  d7_i: "Von Kopf bis Fu\u00df mit dem R\u00fccken zur Kamera, Arme seitlich, gerade stehend.",
+  d8_i: "Ein entspanntes Foto mit echtem L\u00e4cheln, Gesicht oder ab der Taille, Blick in die Kamera.",
+  shot_rules: "Tageslicht, eine schlichte helle Wand, kein Make-up, keine Filter, keine Retusche. Handy hochkant, von jemand anderem aufgenommen.",
+  digsum_t: "Deine acht Digitals", digsum_i: "Hier sind sie zusammen. Dieser Satz geht an die Agenturen.",
+  digsum_h: "Tipp ein Foto an, um es zu ersetzen, oder ein leeres, um es hinzuzuf\u00fcgen.",
   d1: "Gesicht von vorn", d1_s: "Haare offen.", d2: "Gesicht von vorn", d2_s: "Haare zusammengebunden.", d3: "Gesicht im Profil", d3_s: "Haare zusammengebunden.",
   d4: "Bis zur Taille, von vorn", d4_s: "", d5: "Ganzkörper von vorn", d5_s: "", d6: "Ganzkörper im Profil", d6_s: "Haare zusammengebunden.",
   d7: "Ganzkörper von hinten", d7_s: "", d8: "Ein natürliches Lächeln", d8_s: "Gesicht oder bis zur Taille.",
@@ -459,8 +487,11 @@ de: {
 'use strict';
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbwXTMbTBSYwNZ1dG0_iW_Wr9Kj_r0My6AaXZCzQNbFQ-x0qnW8YfP60DPecJVdZGVUFfw/exec", KEY = "nzXtcuqFsLFIBdONehZYkgxT", WHO = "Louis Grzimek";
 var LS = 'lgq1', MAXBEST = 12, MAXBYTES = 30 * 1024 * 1024;
-var SCREENS = ['welcome', 'you', 'home', 'contact', 'looks', 'measure', 'exp', 'page', 'how', 'digi', 'best', 'yes', 'check', 'done'];
-var FIRST = 1, LAST = 12;
+var SCREENS = ['welcome', 'you', 'home', 'contact', 'looks', 'measure', 'exp', 'page', 'how',
+  'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'digi', 'best', 'yes', 'check', 'done'];
+var FIRST = 1, LAST = 20;
+/* the eight photo screens share one tick on the ruler, so the count stays honest */
+function tickIndex(i) { var n = 0; for (var k = FIRST; k < i; k++) if (!/^p[2-8]$/.test(SCREENS[k])) n++; return n; }
 var DIGI = [['d1', 'face'], ['d2', 'face'], ['d3', 'faceS'], ['d4', 'half'], ['d5', 'full'], ['d6', 'fullS'], ['d7', 'full'], ['d8', 'half']];
 var DNAME = { d1: 'face-front-hair-down', d2: 'face-front-hair-back', d3: 'face-side', d4: 'waist-up-front', d5: 'full-front', d6: 'full-side', d7: 'full-back', d8: 'smile' };
 var ICON = {
@@ -478,12 +509,20 @@ function guessLang() {
   for (var i = 0; i < list.length; i++) if (/^de\b/i.test(list[i])) return 'de';
   return 'en';
 }
-function blank() { return { v: 1, lang: guessLang(), i: 0, sid: rid(), a: { name: WHO }, p: {}, best: [], rm: [], sent: null }; }
+function blank() { return { v: 1, sv: 2, lang: guessLang(), i: 0, sid: rid(), a: { name: WHO }, p: {}, best: [], rm: [], sent: null }; }
 function load() {
   try {
     localStorage.setItem(LS + 't', '1'); localStorage.removeItem(LS + 't');
     var s = JSON.parse(localStorage.getItem(LS) || 'null');
-    if (s && s.v === 1 && s.a && s.p) { s.best = (s.best || []).filter(function (id) { return s.p[id]; }); s.rm = s.rm || []; return s; }
+    if (s && s.v === 1 && s.a && s.p) {
+      s.best = (s.best || []).filter(function (id) { return s.p[id]; }); s.rm = s.rm || [];
+      if (s.sv !== 2) {   // the eight photos used to share one screen: put her back on the matching one
+        var OLD = ['welcome', 'you', 'home', 'contact', 'looks', 'measure', 'exp', 'page', 'how', 'digi', 'best', 'yes', 'check', 'done'];
+        var was = OLD[s.i], at = was ? SCREENS.indexOf(was) : -1;
+        s.i = at < 0 ? 0 : at; s.sv = 2;
+      }
+      return s;
+    }
   } catch (e) { canStore = false; }
   return blank();
 }
@@ -1018,6 +1057,18 @@ function exportData() {
 }
 
 /* ---------- screens ---------- */
+/* One photo at a time: which shot it is, what to do, the frame, nothing else. */
+function shotScreen(k) {
+  return function () {
+    var id = DIGI[k][0];
+    return h('div', { class: 'screen' },
+      h('p', { class: 'eyebrow', text: t('p_of', { n: k + 1 }) }),
+      head(t(id), t(id + '_i')),
+      h('p', { class: 'hint rules', text: t('shot_rules') }),
+      h('div', { id: 'retryall', style: 'margin:0 0 24px', hidden: true }),
+      h('ul', { class: 'grid one' }, slot(id)));
+  };
+}
 function head(title, intro) { return [h('h1', { text: title, tabindex: '-1' }), intro ? h('p', { class: 'lead', text: intro }) : null]; }
 function wipeBox() {
   var box = h('div', { class: 'stack' });
@@ -1090,11 +1141,10 @@ var V = {
       h('h2', { text: t('how_h'), style: 'margin-top:0' }), list('ul', ['how_1', 'how_2', 'how_3', 'how_4', 'how_5', 'how_6', 'how_7']));
   },
   digi: function () {
-    return h('div', { class: 'screen' }, head(t('dig_t'), t('dig_i')),
-      h('details', { style: 'margin:0 0 32px' }, h('summary', null, h('span', { text: t('how_h') }), h('span', { html: ICON.plus, style: 'display:flex' })),
-        h('div', { class: 'in' }, list('ul', ['how_1', 'how_2', 'how_3', 'how_4', 'how_5', 'how_6', 'how_7']))),
+    return h('div', { class: 'screen' }, head(t('digsum_t'), t('digsum_i')),
       h('div', { id: 'retryall', style: 'margin:0 0 24px', hidden: true }),
       h('ul', { class: 'grid' }, DIGI.map(function (d) { return slot(d[0]); })),
+      h('p', { class: 'hint', style: 'margin:-8px 0 32px', text: t('digsum_h') }),
       txt('album', { area: false, optional: true, label: t('album'), hint: t('album_h'), type: 'url', mode: 'url', max: 300 }));
   },
   best: function () {
@@ -1173,7 +1223,7 @@ function send() {
 
 /* ---------- frame ---------- */
 function top() {
-  var inSteps = S.i >= FIRST && S.i <= LAST, n = S.i - FIRST + 1, m = LAST - FIRST + 1, ticks = [], i;
+  var inSteps = S.i >= FIRST && S.i <= LAST, n = tickIndex(S.i) + 1, m = tickIndex(LAST) + 1, ticks = [], i;
   for (i = 1; i <= m; i++) ticks.push(h('i', { class: i < n ? 'done' : i === n ? 'now' : '' }));
   function lb(code) { return h('button', { type: 'button', 'aria-pressed': String(S.lang === code), 'aria-label': code === 'en' ? 'English' : 'Deutsch', lang: code, text: code.toUpperCase(), onclick: function () { if (S.lang !== code) { S.lang = code; save(); render(false); } } }); }
   return h('header', { class: 'top' }, h('div', { class: 'col' },
@@ -1204,6 +1254,7 @@ function go(to, replace) {
   try { history[replace ? 'replaceState' : 'pushState']({ i: i, prev: replace ? null : prev }, ''); } catch (e) {}
   render(true);
 }
+for (var _k = 0; _k < DIGI.length; _k++) V['p' + (_k + 1)] = shotScreen(_k);
 function render(moved) {
   document.documentElement.lang = S.lang || 'en';
   document.title = (val('name') || WHO) + (S.lang === 'de' ? ': Fragebogen' : ': questionnaire');
