@@ -137,6 +137,10 @@ textarea{font-size:var(--t3);line-height:1.38;resize:none;overflow:hidden;min-he
 .cap .up{color:var(--ok);display:flex;align-items:center;gap:var(--s1)}
 .cap .up svg{width:14px;height:14px}
 .cap .err{color:var(--bad)}
+.cred{margin-top:var(--s3)}
+.cred .cl{display:block;font-size:var(--t1);line-height:1.43;color:var(--graphite);font-weight:400}
+.cred input[type=text]{font-family:var(--sans);font-weight:400;font-size:var(--t2);line-height:1.3;padding:var(--s1) 0 var(--s2);border-bottom:1px solid var(--hair);min-height:40px}
+.cred input[type=text]:focus{border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 .tools{display:flex;gap:var(--s4);margin-top:0}
 .tool{appearance:none;background:none;border:0;border-radius:0;padding:0;cursor:pointer;font:inherit;font-size:var(--t1);color:var(--ink);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;min-height:44px;position:relative}
 .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -280,9 +284,10 @@ en: {
   blocked_h: "Before you can send:", p_type: "That isn’t a photo. Choose a JPEG, PNG or HEIC file.",
   p_photo: "Photo {n}",
 
-  best_t: "Your best photos", best_i: "For your own page: your strongest pictures from shoots, up to twelve. No shoots yet? Skip this step. The digitals are enough to start.",
+  best_t: "Your best photos", best_i: "For your own page: your strongest pictures from shoots, up to twelve. Under each one, write who took it, so the photographer can be credited. No shoots yet? Skip this step. The digitals are enough to start.",
   best_add: "Add photos", best_full: "That’s twelve. Remove one to add another.",
   credits: "Who took them?", credits_h: "The photographer’s name for each photo.",
+  cred: "Photographer", cred_gap: "({n} without a name)",
   rights: "The photographers are happy for these to be on my page.", rights_h: "Not sure about one? Leave it out.",
 
   yes_t: "Three rules, and your yes",
@@ -403,9 +408,10 @@ de: {
   blocked_h: "Bevor du senden kannst:", p_type: "Das ist kein Foto. Wähl eine JPEG-, PNG- oder HEIC-Datei.",
   p_photo: "Foto {n}",
 
-  best_t: "Deine besten Fotos", best_i: "Für deine eigene Seite: deine stärksten Bilder aus Shootings, höchstens zwölf. Noch keine Shootings? Überspring diesen Schritt. Die Digitals reichen für den Anfang.",
+  best_t: "Deine besten Fotos", best_i: "Für deine eigene Seite: deine stärksten Bilder aus Shootings, höchstens zwölf. Schreib unter jedes, wer es gemacht hat, damit die Fotografin oder der Fotograf genannt werden kann. Noch keine Shootings? Überspring diesen Schritt. Die Digitals reichen für den Anfang.",
   best_add: "Fotos hinzufügen", best_full: "Das sind zwölf. Entfern eins, um ein anderes hinzuzufügen.",
   credits: "Wer hat sie gemacht?", credits_h: "Zu jedem Foto der Name der Fotografin oder des Fotografen.",
+  cred: "Fotograf:in", cred_gap: "({n} ohne Namen)",
   rights: "Die Fotografinnen und Fotografen sind einverstanden, dass die Bilder auf meiner Seite stehen.", rights_h: "Bei einem Foto unsicher? Lass es weg.",
 
   yes_t: "Drei Regeln und dein Ja",
@@ -745,9 +751,25 @@ function removePhoto(id) {
   var rec = S.p[id];
   delete live[id];
   if (rec) { delete S.p[id]; S.rm.push({ id: rec.id, token: rec.token }); }
+  if (!DNAME[id]) delete S.a['cred_' + id];
   if (!DNAME[id]) S.best = S.best.filter(function (x) { return x !== id; });
   save(); flush();
   if (DNAME[id]) paint(id); else drawBest();
+}
+/* Who took it. One line under each of her best photos, so every credit stays
+   attached to its own file instead of being typed out again as a list. */
+function credit(id) {
+  var key = 'cred_' + id, inId = 'cr-' + id, n = S.best.indexOf(id) + 1;
+  var input = h('input', {
+    type: 'text', id: inId, name: key, 'data-act': 'cred', autocomplete: 'off', autocapitalize: 'words',
+    autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'next', maxlength: '80',
+    'aria-label': t('cred') + ', ' + t('p_photo', { n: n })
+  });
+  input.value = S.a[key] == null ? '' : S.a[key];
+  input.addEventListener('input', function () { S.a[key] = input.value; save(); });
+  input.addEventListener('blur', function () { var v = input.value.replace(/\s+/g, ' ').trim(); if (v !== input.value) input.value = v; S.a[key] = v; save(); });
+  input.addEventListener('keydown', nextOnEnter);
+  return h('div', { class: 'cred' }, h('label', { class: 'cl', for: inId, text: t('cred') }), input);
 }
 function slotMeta(id) {
   for (var i = 0; i < DIGI.length; i++) if (DIGI[i][0] === id) return { title: t(id), sub: t(id + '_s'), kind: DIGI[i][1], n: i + 1 };
@@ -756,9 +778,10 @@ function slotMeta(id) {
 function paint(id) {
   var li = document.getElementById('slot-' + id);
   if (li) {
-    var was = document.activeElement, mark = was && li.contains(was) ? (was.getAttribute('data-act') || (was.type === 'file' ? 'file' : '')) : null;
+    var was = document.activeElement, mark = was && li.contains(was) ? (was.getAttribute('data-act') || (was.type === 'file' ? 'file' : '')) : null, at = null;
+    if (mark === 'cred') try { at = was.selectionStart; } catch (e) {}
     fillSlot(li, id);
-    if (mark) { var back = li.querySelector('[data-act="' + mark + '"]') || li.querySelector('input[type=file]'); if (back) try { back.focus({ preventScroll: true }); } catch (e) {} }
+    if (mark) { var back = li.querySelector('[data-act="' + mark + '"]') || li.querySelector('input[type=file]'); if (back) try { back.focus({ preventScroll: true }); if (at != null && back.setSelectionRange) back.setSelectionRange(at, at); } catch (e) {} }
   }
   var st = document.getElementById('upstate'); if (st) upState(st);
   retryBar();
@@ -800,6 +823,7 @@ function fillSlot(li, id) {
       h('button', { type: 'button', class: 'tool', 'data-act': 'replace', text: t('p_replace'), onclick: function () { input.click(); } }),
       h('button', { type: 'button', class: 'tool', 'data-act': 'remove', text: t('p_remove'), onclick: function () { asking[id] = 1; paint(id); } })));
   }
+  if (!m.kind && (rec || lv)) cap.appendChild(credit(id));
   li.appendChild(frame); li.appendChild(cap);
 }
 function slot(id) { var li = h('li', { class: 'slot', id: 'slot-' + id }); fillSlot(li, id); return li; }
@@ -829,6 +853,20 @@ function upState(el) {
 }
 
 /* ---------- what she wrote, as sections ---------- */
+/* For the review screen and the record: the photographers she has named, once
+   each, and how many photos are still without one. */
+function creditLine(lang) {
+  var n = 0, named = 0, names = [];
+  S.best.forEach(function (id) {
+    if (!S.p[id]) return;
+    n++;
+    var v = val('cred_' + id);
+    if (v) { named++; if (names.indexOf(v) < 0) names.push(v); }
+  });
+  if (!n) return '';
+  var gap = n - named;
+  return names.join(', ') + (gap ? (names.length ? ' ' : '') + t('cred_gap', { n: gap }, lang) : '');
+}
 function sections(lang) {
   var a = S.a, b = birth(), L = function (k, v) { return t(k, v, lang); };
   var yn = function (k) { return a[k] === 'yes' ? L('yes') : a[k] === 'no' ? L('no') : ''; };
@@ -845,7 +883,7 @@ function sections(lang) {
     ['s_exp', 'exp', [[L('l_signed'), a.signed === 'yes' ? (val('signed_with') || L('yes')) : yn('signed')], [L('l_applied'), a.applied === 'yes' ? (val('applied_to') || L('yes')) : yn('applied')], [L('about'), val('about')], [L('other'), val('other')]]],
     ['s_page', 'page', [[L('l_langs'), [a.site_en ? L('lang_en_o') : '', a.site_de ? L('lang_de_o') : '', a.site_other ? (val('lang_other') || L('lang_other_o')) : ''].filter(Boolean).join(', ')]]],
     ['s_dig', 'digi', [[L('l_dig'), L('v_digi', { n: nd })], [L('v_album'), val('album')]]],
-    ['s_best', 'best', [[L('l_best'), String(S.best.filter(function (id) { return S.p[id]; }).length)], [L('l_credits'), val('credits')], [L('l_rights'), a.rights ? L('yes') : '']]],
+    ['s_best', 'best', [[L('l_best'), String(S.best.filter(function (id) { return S.p[id]; }).length)], [L('l_credits'), creditLine(lang)], [L('l_rights'), a.rights ? L('yes') : '']]],
     ['s_yes', 'yes', [[L('l_page'), a.yes_page ? L('yes') : L('no')], [L('l_apply'), a.yes_apply ? L('yes') : L('no')]]]
   ];
   return out;
@@ -887,7 +925,7 @@ function summary() {
   });
   lines.push('FILES IN THE FOLDER');
   DIGI.forEach(function (d) { lines.push(d[0] + ' ' + t(d[0], null, 'en') + (t(d[0] + '_s', null, 'en') ? ' (' + t(d[0] + '_s', null, 'en') + ')' : '') + ': ' + (S.p[d[0]] ? S.p[d[0]].name : '(missing)')); });
-  S.best.forEach(function (id, i) { if (S.p[id]) lines.push('best ' + (i + 1) + ': ' + S.p[id].name); });
+  S.best.forEach(function (id, i) { if (S.p[id]) lines.push('best ' + (i + 1) + ': ' + S.p[id].name + ' - photographer: ' + (val('cred_' + id) || '(not given)')); });
   if (S.rm.length) lines.push('Removed by her but still in the folder: ' + S.rm.map(function (x) { return x.id; }).join(', '));
   return lines.join('\n');
 }
@@ -979,7 +1017,7 @@ var V = {
   },
   best: function () {
     var el = h('div', { class: 'screen' }, head(t('best_t'), t('best_i')), h('div', { id: 'retryall', style: 'margin:0 0 24px', hidden: true }), h('ul', { class: 'grid', id: 'best' }),
-      txt('credits', { area: true }), h('div', { class: 'checks' }, tick('rights', t('rights'), { hint: t('rights_h') })));
+      val('credits') ? txt('credits', { area: true }) : null, h('div', { class: 'checks' }, tick('rights', t('rights'), { hint: t('rights_h') })));
     setTimeout(drawBest, 0);
     return el;
   },
